@@ -105,7 +105,18 @@ def sende_brevo_email(anfrage: KontaktAnfrage):
 
     name = escape(anfrage.name)
     email = escape(anfrage.email)
-    interest = escape(anfrage.interest)
+    tour_bezeichnungen = {
+        "Sahara 4x4 Tour": "Sahara-4x4-Tour",
+        "Camel ride": "Kamelritt",
+        "Desert camp": "Wüstencamp",
+        "Airport transfer": "Flughafentransfer",
+        "Other": "Sonstiges",
+    }
+    interest_anzeige = tour_bezeichnungen.get(
+        anfrage.interest.strip(),
+        anfrage.interest.strip()
+    )
+    interest = escape(interest_anzeige)
     date = escape(anfrage.date or "Kein Termin angegeben")
     message = escape(anfrage.message).replace("\n", "<br>")
 
@@ -147,7 +158,7 @@ Neue Kontaktanfrage - Golden Desert Tours
 
 Name: {anfrage.name}
 E-Mail: {anfrage.email}
-Gewünschte Tour: {anfrage.interest}
+Gewünschte Tour: {interest_anzeige}
 Wunschtermin: {anfrage.date or "Kein Termin angegeben"}
 
 Nachricht:
