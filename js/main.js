@@ -1,5 +1,5 @@
 
-const API_URL = "http://127.0.0.1:8200";
+const API_URL = "https://casalivr.uber.space/goldendeserttours-api";
 const CONTACT_URL = `${API_URL}/api/kontakt`;
 
 const translations = {
