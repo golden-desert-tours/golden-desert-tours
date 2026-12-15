@@ -146,7 +146,7 @@ align-items:center;
 padding:0 10%;
 overflow:hidden;
 color:#fff;
-background:#4b493c url("https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=2200&q=85") center/cover no-repeat
+background:#4b493c url("../images/nurduenen.jpg") center/cover no-repeat
 }
 
 .hero-shade{
@@ -345,19 +345,19 @@ background-position:center
 .tour-large .tour-photo{height:510px}
 
 .photo-sahara{
-background-image:url("https://images.unsplash.com/photo-1473580044384-7ba9967e16a0?auto=format&fit=crop&w=1000&q=80")
+background-image:url("../images/autocrossfahrer.jpg")
 }
 
 .photo-camel{
-background-image:url("https://images.unsplash.com/photo-1539650116574-75c0c6d73f6e?auto=format&fit=crop&w=900&q=80")
+background-image:url("../images/kamelreiter.jpg")
 }
 
 .photo-camp{
-background-image:url("https://images.unsplash.com/photo-1504851149312-7a075b496cc7?auto=format&fit=crop&w=900&q=80")
+background-image:url("../images/zelteinderwuese.jpg")
 }
 
 .photo-transfer{
-background-image:url("https://images.unsplash.com/photo-1512632578888-169bbbc64f33?auto=format&fit=crop&w=1200&q=80")
+background-image:url("../images/autostrassemitwueste.jpg")
 }
 
 .photo-tag{
@@ -449,7 +449,7 @@ padding:0 35px 35px 0
 
 .about-image-inner{
 height:460px;
-background:url("https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1100&q=85") center/cover
+background:url("../images/einkamelinderwueste.jpg") center/cover
 }
 
 .about-image:after{
@@ -523,15 +523,15 @@ letter-spacing:2px
 }
 
 .gallery-one{
-background-image:url("https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=900&q=80")
+background-image:url("../images/nurduenen.jpg")
 }
 
 .gallery-two{
-background-image:url("https://images.unsplash.com/photo-1473580044384-7ba9967e16a0?auto=format&fit=crop&w=900&q=80")
+background-image:url("../images/sonnenuntergangmitKamelreiter.jpg")
 }
 
 .gallery-three{
-background-image:url("https://images.unsplash.com/photo-1504851149312-7a075b496cc7?auto=format&fit=crop&w=900&q=80")
+background-image:url("../images/nachtstanzenumdasfeuer.jpg")
 }
 
 .contact{
@@ -1086,7 +1086,7 @@ html{scroll-behavior:auto}
 }
 
 .about-image-inner {
-  background-image: url("https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=1100&q=85");
+  background-image: url("../images/nurduenen.jpg");
 }
 
 @media (max-width: 680px) {
