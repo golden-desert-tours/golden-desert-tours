@@ -1,0 +1,487 @@
+
+const API_URL = "http://127.0.0.1:8200";
+const CONTACT_URL = `${API_URL}/api/kontakt`;
+
+const translations = {
+  de: {
+    topline: "Dein Abenteuer beginnt in Marokko",
+    navHome: "Start", navTours: "Erlebnisse", navAbout: "Über uns",
+    navGallery: "Galerie", navContact: "Kontakt", navCta: "Anfrage senden",
+    heroEyebrow: "AUTHENTISCHE ERLEBNISSE IN MAROKKO",
+    heroTitle: "Wo die Wüste<br><em>deine Geschichte</em><br>schreibt.",
+    heroCopy: "Erlebe die Magie der Sahara – auf vier Rädern, auf dem Rücken eines Kamels oder unter einem unvergesslichen Sternenhimmel.",
+    heroButton: "Erlebnisse entdecken", heroMore: "Mehr über uns ↓",
+    introLabel: "DAS ABENTEUER RUFT",
+    introTitle: "Mehr als eine Reise.<br><em>Ein Gefühl, das bleibt.</em>",
+    introCopy: "Von goldenen Dünen bis zu stillen Nächten im Wüstencamp: Entdecke Marokko mit Erlebnissen, die in Erinnerung bleiben.",
+    experiencesLabel: "UNSERE ERLEBNISSE",
+    experiencesTitle: "Finde dein <em>Abenteuer.</em>",
+    experiencesSub: "Kleine und große Momente, die Marokko unvergesslich machen.",
+    tour1Title: "Sahara 4×4 Touren",
+    tour1Copy: "Entdecke die Weite der Wüste und ihre faszinierenden Landschaften im Geländewagen.",
+    tour2Title: "Kamelritte",
+    tour2Copy: "Erlebe die Wüste auf traditionelle und entschleunigte Weise.",
+    tour3Title: "Übernachtung im Wüstencamp",
+    tour3Copy: "Genieße den Sonnenuntergang und einen beeindruckenden Sternenhimmel.",
+    tour4Title: "Flughafentransfers",
+    tour4Copy: "Plane deine Ankunft und Weiterreise in Marokko entspannt und unkompliziert.",
+    quote: "Manche Orte besucht man. Andere trägt man für immer im Herzen.",
+    aboutLabel: "ÜBER GOLDEN DESERT TOURS",
+    aboutTitle: "Marokko erleben.<br><em>Mit offenen Augen.</em>",
+    aboutCopy: "Golden Desert Tours möchte dir die besondere Schönheit Marokkos näherbringen.",
+    aboutCopy2: "Du hast Fragen oder schon eine konkrete Vorstellung? Schreib uns.",
+    aboutButton: "Lerne uns kennen",
+    galleryLabel: "MOMENTE IN MAROKKO",
+    galleryTitle: "Die Schönheit <em>entdecken.</em>",
+    gallerySub: "Ein kleiner Vorgeschmack auf das, was dich erwartet.",
+    contactLabel: "DEIN NÄCHSTES ABENTEUER",
+    contactTitle: "Bereit für<br><em>Marokko?</em>",
+    contactCopy: "Erzähl uns von deinen Plänen. Sende uns eine Anfrage und lass uns gemeinsam deine Reiseidee besprechen.",
+    formName: "Dein Name", formEmail: "Deine E-Mail",
+    formInterest: "Wofür interessierst du dich?",
+    formChoose: "Bitte auswählen",
+    formOptionSahara: "Sahara 4×4 Tour",
+    formOptionCamel: "Kamelritt",
+    formOptionCamp: "Wüstencamp",
+    formOptionAirport: "Flughafentransfer",
+    formOther: "Sonstiges",
+    formDate: "Reisedatum (optional)", formMessage: "Deine Nachricht",
+    formSend: "Anfrage senden",
+    formHint: "Deine Anfrage wird direkt an Golden Desert Tours übermittelt.",
+    footerLine: "Unvergessliche Erlebnisse. Echte Erinnerungen.",
+    imprint: "Impressum", privacy: "Datenschutz",
+    formPlaceholder: "Deine Nachricht ...",
+    namePlaceholder: "Name", emailPlaceholder: "name@example.com"
+  },
+
+  en: {
+    topline: "Your adventure begins in Morocco",
+    navHome: "Home", navTours: "Experiences", navAbout: "About us",
+    navGallery: "Gallery", navContact: "Contact", navCta: "Send an enquiry",
+    heroEyebrow: "AUTHENTIC EXPERIENCES IN MOROCCO",
+    heroTitle: "Where the desert<br><em>writes your story.</em>",
+    heroCopy: "Experience the magic of the Sahara – by 4x4, on camelback or beneath an unforgettable starry sky.",
+    heroButton: "Explore experiences", heroMore: "Discover our story ↓",
+    introLabel: "THE ADVENTURE CALLS",
+    introTitle: "More than a journey.<br><em>A feeling that stays.</em>",
+    introCopy: "From golden dunes to quiet nights in a desert camp: discover Morocco through unforgettable experiences.",
+    experiencesLabel: "OUR EXPERIENCES",
+    experiencesTitle: "Find your <em>adventure.</em>",
+    experiencesSub: "Moments big and small that make Morocco unforgettable.",
+    tour1Title: "Sahara 4×4 Tours",
+    tour1Copy: "Explore the vast desert and its fascinating landscapes by 4x4.",
+    tour2Title: "Camel Rides",
+    tour2Copy: "Experience the desert in a traditional and relaxed way.",
+    tour3Title: "Desert Camp Overnight Stay",
+    tour3Copy: "Enjoy the sunset and an impressive star-filled sky.",
+    tour4Title: "Airport Transfers",
+    tour4Copy: "Plan your arrival and onward journey in Morocco with ease.",
+    quote: "Some places you visit. Others stay in your heart forever.",
+    aboutLabel: "ABOUT GOLDEN DESERT TOURS",
+    aboutTitle: "Experience Morocco.<br><em>With open eyes.</em>",
+    aboutCopy: "Golden Desert Tours wants to introduce you to the special beauty of Morocco.",
+    aboutCopy2: "Do you have questions or already have something specific in mind? Write to us.",
+    aboutButton: "Get to know us",
+    galleryLabel: "MOMENTS IN MOROCCO",
+    galleryTitle: "Discover the <em>beauty.</em>",
+    gallerySub: "A little preview of what awaits you.",
+    contactLabel: "YOUR NEXT ADVENTURE",
+    contactTitle: "Ready for<br><em>Morocco?</em>",
+    contactCopy: "Tell us about your plans. Send us an enquiry and let's discuss your travel idea together.",
+    formName: "Your name", formEmail: "Your email",
+    formInterest: "What are you interested in?",
+    formChoose: "Please select",
+    formOptionSahara: "Sahara 4×4 Tour",
+    formOptionCamel: "Camel Ride",
+    formOptionCamp: "Desert Camp",
+    formOptionAirport: "Airport Transfer",
+    formOther: "Other",
+    formDate: "Travel date (optional)", formMessage: "Your message",
+    formSend: "Send enquiry",
+    formHint: "Your enquiry will be sent directly to Golden Desert Tours.",
+    footerLine: "Unforgettable experiences. Real memories.",
+    imprint: "Legal notice", privacy: "Privacy policy",
+    formPlaceholder: "Your message ...",
+    namePlaceholder: "Name", emailPlaceholder: "name@example.com"
+  },
+
+  fr: {
+    topline: "Votre aventure commence au Maroc",
+    navHome: "Accueil", navTours: "Expériences", navAbout: "À propos",
+    navGallery: "Galerie", navContact: "Contact", navCta: "Envoyer une demande",
+    heroEyebrow: "EXPÉRIENCES AUTHENTIQUES AU MAROC",
+    heroTitle: "Là où le désert<br><em>écrit votre histoire.</em>",
+    heroCopy: "Découvrez la magie du Sahara en 4x4, à dos de chameau ou sous un ciel étoilé.",
+    heroButton: "Découvrir les expériences", heroMore: "En savoir plus ↓",
+    introLabel: "L'AVENTURE VOUS APPELLE",
+    introTitle: "Plus qu'un voyage.<br><em>Une émotion qui reste.</em>",
+    introCopy: "Des dunes dorées aux nuits paisibles dans un campement : découvrez le Maroc.",
+    experiencesLabel: "NOS EXPÉRIENCES",
+    experiencesTitle: "Trouvez votre <em>aventure.</em>",
+    experiencesSub: "Des moments uniques qui rendent le Maroc inoubliable.",
+    tour1Title: "Excursions Sahara en 4×4",
+    tour1Copy: "Explorez le désert et ses paysages fascinants en 4x4.",
+    tour2Title: "Balades à dos de chameau",
+    tour2Copy: "Découvrez le désert de manière traditionnelle et paisible.",
+    tour3Title: "Nuit dans un campement du désert",
+    tour3Copy: "Profitez du coucher du soleil et d'un magnifique ciel étoilé.",
+    tour4Title: "Transferts aéroport",
+    tour4Copy: "Organisez votre arrivée et vos déplacements au Maroc.",
+    quote: "Certains lieux se visitent. D'autres restent à jamais dans le cœur.",
+    aboutLabel: "À PROPOS DE GOLDEN DESERT TOURS",
+    aboutTitle: "Vivre le Maroc.<br><em>Les yeux grands ouverts.</em>",
+    aboutCopy: "Golden Desert Tours souhaite vous faire découvrir la beauté du Maroc.",
+    aboutCopy2: "Une question ou une idée précise ? Écrivez-nous.",
+    aboutButton: "Faites notre connaissance",
+    galleryLabel: "MOMENTS AU MAROC",
+    galleryTitle: "Découvrez la <em>beauté.</em>",
+    gallerySub: "Un petit aperçu de ce qui vous attend.",
+    contactLabel: "VOTRE PROCHAINE AVENTURE",
+    contactTitle: "Prêt pour<br><em>le Maroc ?</em>",
+    contactCopy: "Parlez-nous de vos projets. Envoyez-nous une demande.",
+    formName: "Votre nom", formEmail: "Votre e-mail",
+    formInterest: "Qu'est-ce qui vous intéresse ?",
+    formChoose: "Veuillez choisir",
+    formOptionSahara: "Excursion Sahara en 4×4",
+    formOptionCamel: "Balade à dos de chameau",
+    formOptionCamp: "Campement dans le désert",
+    formOptionAirport: "Transfert aéroport",
+    formOther: "Autre",
+    formDate: "Date du voyage (facultatif)", formMessage: "Votre message",
+    formSend: "Envoyer la demande",
+    formHint: "Votre demande sera envoyée directement à Golden Desert Tours.",
+    footerLine: "Des expériences inoubliables. De vrais souvenirs.",
+    imprint: "Mentions légales", privacy: "Confidentialité",
+    formPlaceholder: "Votre message ...",
+    namePlaceholder: "Nom", emailPlaceholder: "nom@exemple.com"
+  },
+
+  es: {
+    topline: "Tu aventura comienza en Marruecos",
+    navHome: "Inicio", navTours: "Experiencias", navAbout: "Sobre nosotros",
+    navGallery: "Galería", navContact: "Contacto", navCta: "Enviar consulta",
+    heroEyebrow: "EXPERIENCIAS AUTÉNTICAS EN MARRUECOS",
+    heroTitle: "Donde el desierto<br><em>escribe tu historia.</em>",
+    heroCopy: "Vive la magia del Sáhara en 4x4, a lomos de un camello o bajo un cielo estrellado.",
+    heroButton: "Descubrir experiencias", heroMore: "Más sobre nosotros ↓",
+    introLabel: "LA AVENTURA TE LLAMA",
+    introTitle: "Mucho más que un viaje.<br><em>Una sensación que permanece.</em>",
+    introCopy: "Desde las dunas doradas hasta las noches tranquilas en un campamento del desierto.",
+    experiencesLabel: "NUESTRAS EXPERIENCIAS",
+    experiencesTitle: "Encuentra tu <em>aventura.</em>",
+    experiencesSub: "Momentos inolvidables en Marruecos.",
+    tour1Title: "Excursiones 4×4 por el Sáhara",
+    tour1Copy: "Descubre el desierto y sus paisajes en un vehículo todoterreno.",
+    tour2Title: "Paseos en camello",
+    tour2Copy: "Disfruta del desierto de una manera tradicional y tranquila.",
+    tour3Title: "Noche en un campamento del desierto",
+    tour3Copy: "Disfruta de la puesta de sol y de un cielo estrellado.",
+    tour4Title: "Traslados al aeropuerto",
+    tour4Copy: "Organiza tu llegada y tus desplazamientos por Marruecos.",
+    quote: "Hay lugares que visitas y otros que llevas para siempre en el corazón.",
+    aboutLabel: "SOBRE GOLDEN DESERT TOURS",
+    aboutTitle: "Descubre Marruecos.<br><em>Con los ojos bien abiertos.</em>",
+    aboutCopy: "Golden Desert Tours quiere acercarte a la belleza de Marruecos.",
+    aboutCopy2: "¿Tienes preguntas? Escríbenos.",
+    aboutButton: "Conócenos",
+    galleryLabel: "MOMENTOS EN MARRUECOS",
+    galleryTitle: "Descubre la <em>belleza.</em>",
+    gallerySub: "Un pequeño adelanto de lo que te espera.",
+    contactLabel: "TU PRÓXIMA AVENTURA",
+    contactTitle: "¿Listo para<br><em>Marruecos?</em>",
+    contactCopy: "Cuéntanos tus planes. Envíanos una consulta.",
+    formName: "Tu nombre", formEmail: "Tu correo electrónico",
+    formInterest: "¿Qué te interesa?",
+    formChoose: "Por favor, selecciona",
+    formOptionSahara: "Excursión 4×4 por el Sáhara",
+    formOptionCamel: "Paseo en camello",
+    formOptionCamp: "Campamento en el desierto",
+    formOptionAirport: "Traslado al aeropuerto",
+    formOther: "Otro",
+    formDate: "Fecha del viaje (opcional)", formMessage: "Tu mensaje",
+    formSend: "Enviar consulta",
+    formHint: "Tu consulta se enviará directamente a Golden Desert Tours.",
+    footerLine: "Experiencias inolvidables. Recuerdos auténticos.",
+    imprint: "Aviso legal", privacy: "Privacidad",
+    formPlaceholder: "Tu mensaje ...",
+    namePlaceholder: "Nombre", emailPlaceholder: "nombre@ejemplo.com"
+  },
+
+  ar: {
+    topline: "مغامرتك تبدأ في المغرب",
+    navHome: "الرئيسية", navTours: "التجارب", navAbout: "من نحن",
+    navGallery: "معرض الصور", navContact: "اتصل بنا", navCta: "أرسل استفسارك",
+    heroEyebrow: "تجارب أصيلة في المغرب",
+    heroTitle: "حيث تكتب الصحراء<br><em>قصتك الخاصة.</em>",
+    heroCopy: "اكتشف سحر الصحراء الكبرى بسيارة الدفع الرباعي أو على ظهر الجمل أو تحت سماء مرصعة بالنجوم.",
+    heroButton: "اكتشف التجارب", heroMore: "المزيد عنا ↓",
+    introLabel: "المغامرة تناديك",
+    introTitle: "أكثر من مجرد رحلة.<br><em>إحساس يبقى معك.</em>",
+    introCopy: "من الكثبان الذهبية إلى الليالي الهادئة في مخيم الصحراء.",
+    experiencesLabel: "تجاربنا",
+    experiencesTitle: "اختر <em>مغامرتك.</em>",
+    experiencesSub: "لحظات لا تُنسى في المغرب.",
+    tour1Title: "رحلات الصحراء بسيارات الدفع الرباعي",
+    tour1Copy: "اكتشف الصحراء ومناظرها الطبيعية بسيارة دفع رباعي.",
+    tour2Title: "رحلات على ظهور الجمال",
+    tour2Copy: "استمتع بالصحراء بطريقة تقليدية وهادئة.",
+    tour3Title: "المبيت في مخيم صحراوي",
+    tour3Copy: "استمتع بغروب الشمس وسماء مليئة بالنجوم.",
+    tour4Title: "النقل من وإلى المطار",
+    tour4Copy: "خطط لوصولك وتنقلك في المغرب بكل راحة.",
+    quote: "هناك أماكن نزورها وأماكن تبقى في قلوبنا إلى الأبد.",
+    aboutLabel: "عن GOLDEN DESERT TOURS",
+    aboutTitle: "اكتشف المغرب.<br><em>بعينين مفتوحتين.</em>",
+    aboutCopy: "اكتشف جمال المغرب مع Golden Desert Tours.",
+    aboutCopy2: "هل لديك أسئلة؟ اكتب لنا.",
+    aboutButton: "تعرّف علينا",
+    galleryLabel: "لحظات في المغرب",
+    galleryTitle: "اكتشف <em>الجمال.</em>",
+    gallerySub: "لمحة صغيرة عمّا ينتظرك.",
+    contactLabel: "مغامرتك القادمة",
+    contactTitle: "هل أنت مستعد<br><em>للمغرب؟</em>",
+    contactCopy: "أخبرنا عن خططك وأرسل استفسارك.",
+    formName: "اسمك", formEmail: "بريدك الإلكتروني",
+    formInterest: "ما التجربة التي تهمك؟",
+    formChoose: "يرجى الاختيار",
+    formOptionSahara: "جولة صحراوية بسيارة الدفع الرباعي",
+    formOptionCamel: "ركوب الجمال",
+    formOptionCamp: "مخيم في الصحراء",
+    formOptionAirport: "النقل من وإلى المطار",
+    formOther: "شيء آخر",
+    formDate: "تاريخ السفر (اختياري)", formMessage: "رسالتك",
+    formSend: "إرسال الاستفسار",
+    formHint: "سيتم إرسال استفسارك مباشرة إلى Golden Desert Tours.",
+    footerLine: "تجارب لا تُنسى. ذكريات حقيقية.",
+    imprint: "بيانات قانونية", privacy: "سياسة الخصوصية",
+    formPlaceholder: "اكتب رسالتك هنا ...",
+    namePlaceholder: "الاسم", emailPlaceholder: "name@example.com"
+  }
+};
+
+// Sprache einstellen und Formularauswahl übersetzen
+const languageSelect = document.getElementById("languageSelect");
+
+function translateInterestOptions(texts) {
+  const select = document.querySelector(
+    '#contactForm select[name="interest"], #contactForm select'
+  );
+
+  if (!select) return;
+
+  const optionTexts = [
+    texts.formChoose,
+    texts.formOptionSahara,
+    texts.formOptionCamel,
+    texts.formOptionCamp,
+    texts.formOptionAirport,
+    texts.formOther
+  ];
+
+  Array.from(select.options).forEach((option, index) => {
+    if (optionTexts[index] !== undefined) {
+      option.textContent = optionTexts[index];
+    }
+  });
+}
+
+function setLanguage(language) {
+  const lang = translations[language] ? language : "de";
+  const texts = translations[lang];
+
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  document.body.classList.toggle("rtl", lang === "ar");
+
+  document.querySelectorAll("[data-i18n]").forEach(element => {
+    const key = element.dataset.i18n;
+    if (texts[key] !== undefined) {
+      element.innerHTML = texts[key];
+    }
+  });
+
+  const name = document.querySelector('[name="name"]');
+  const email = document.querySelector('[name="email"]');
+  const message = document.querySelector('[name="message"]');
+
+  if (name) name.placeholder = texts.namePlaceholder;
+  if (email) email.placeholder = texts.emailPlaceholder;
+  if (message) message.placeholder = texts.formPlaceholder;
+
+  translateInterestOptions(texts);
+
+  if (languageSelect) languageSelect.value = lang;
+
+  try {
+    localStorage.setItem("goldenDesertLanguage", lang);
+  } catch (error) {
+    console.warn("Sprache konnte nicht gespeichert werden.", error);
+  }
+}
+
+if (languageSelect) {
+  languageSelect.addEventListener("change", event => {
+    setLanguage(event.target.value);
+  });
+
+  ["es", "ar"].forEach(code => {
+    if (!Array.from(languageSelect.options).some(option => option.value === code)) {
+      const option = document.createElement("option");
+      option.value = code;
+      option.textContent = code === "es" ? "Español" : "العربية";
+      languageSelect.appendChild(option);
+    }
+  });
+}
+
+let savedLanguage = "de";
+
+try {
+  savedLanguage = localStorage.getItem("goldenDesertLanguage") || "de";
+} catch (error) {}
+
+setLanguage(savedLanguage);
+
+// Mobiles Menü
+const menuToggle = document.getElementById("menuToggle");
+const mainNav = document.getElementById("mainNav");
+
+if (menuToggle && mainNav) {
+  menuToggle.addEventListener("click", () => {
+    const open = mainNav.classList.toggle("open");
+    menuToggle.setAttribute("aria-expanded", String(open));
+  });
+
+  mainNav.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", () => {
+      mainNav.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+    });
+  });
+}
+
+// Jahreszahl im Footer
+const yearElement = document.getElementById("year");
+
+if (yearElement) {
+  yearElement.textContent = new Date().getFullYear();
+}
+
+// Touren aus dem Backend laden
+let apiTours = [];
+
+async function loadTours() {
+  try {
+    const response = await fetch(`${API_URL}/api/touren`);
+
+    if (!response.ok) {
+      throw new Error("Touren konnten nicht geladen werden.");
+    }
+
+    apiTours = await response.json();
+
+    if ((languageSelect?.value || "de") === "de") {
+      const cards = document.querySelectorAll(".tour-card");
+
+      cards.forEach((card, index) => {
+        const tour = apiTours[index];
+        if (!tour) return;
+
+        const heading = card.querySelector("h3");
+        const paragraph = card.querySelector("p");
+
+        if (heading) heading.textContent = tour.name;
+        if (paragraph) paragraph.textContent = tour.beschreibung;
+      });
+    }
+  } catch (error) {
+    console.warn("Touren-API nicht erreichbar:", error);
+  }
+}
+
+// Touren-Button: passende Auswahl im Kontaktformular setzen
+function selectTourFromCard(card, index) {
+  const select = document.querySelector(
+    '#contactForm select[name="interest"], #contactForm select'
+  );
+
+  if (!select) return;
+
+  const optionIndex = index + 1;
+
+  if (select.options[optionIndex]) {
+    select.selectedIndex = optionIndex;
+    select.dispatchEvent(new Event("change", { bubbles: true }));
+  }
+}
+
+document.querySelectorAll(".tour-card").forEach((card, index) => {
+  const buttons = card.querySelectorAll("a, button");
+
+  buttons.forEach(button => {
+    button.addEventListener("click", () => {
+      selectTourFromCard(card, index);
+    });
+  });
+});
+
+// Kontaktformular an das Backend senden
+const contactForm = document.getElementById("contactForm");
+
+if (contactForm) {
+  contactForm.addEventListener("submit", async event => {
+    event.preventDefault();
+
+    const formData = new FormData(contactForm);
+
+    const requestData = {
+      name: String(formData.get("name") || "").trim(),
+      email: String(formData.get("email") || "").trim(),
+      interest: String(formData.get("interest") || "").trim(),
+      date: String(formData.get("date") || "").trim(),
+      message: String(formData.get("message") || "").trim()
+    };
+
+    const button = contactForm.querySelector('button[type="submit"]');
+    const originalText = button ? button.textContent : "";
+
+    if (button) {
+      button.disabled = true;
+      button.textContent = "Wird gesendet ...";
+    }
+
+    try {
+      const response = await fetch(CONTACT_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(requestData)
+      });
+
+      const result = await response.json();
+
+      if (!response.ok || !result.success) {
+        throw new Error(
+          result.detail || result.message || "Anfrage konnte nicht gesendet werden."
+        );
+      }
+
+      alert("Vielen Dank! Deine Anfrage wurde erfolgreich übermittelt.");
+      contactForm.reset();
+
+    } catch (error) {
+      console.error("Fehler beim Senden:", error);
+      alert("Die Anfrage konnte nicht gesendet werden. Bitte versuche es erneut.");
+
+    } finally {
+      if (button) {
+        button.disabled = false;
+        button.textContent = originalText;
+      }
+    }
+  });
+}
+
+// Website starten
+loadTours();

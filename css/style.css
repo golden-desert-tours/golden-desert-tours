@@ -1,0 +1,1080 @@
+
+:root{
+--ink:#17251f;
+--green:#253b30;
+--gold:#c69a55;
+--sand:#f3eee5;
+--cream:#fbf9f4;
+--muted:#77786e;
+--line:rgba(23,37,31,.16);
+--serif:"Playfair Display",Georgia,serif;
+--sans:"DM Sans",Arial,sans-serif
+}
+
+*{box-sizing:border-box}
+
+html{
+scroll-behavior:smooth;
+scroll-padding-top:90px
+}
+
+body{
+margin:0;
+background:var(--cream);
+color:var(--ink);
+font-family:var(--sans);
+-webkit-font-smoothing:antialiased
+}
+
+a{color:inherit;text-decoration:none}
+
+.topline{
+height:34px;
+background:var(--ink);
+color:#e8d8bd;
+padding:0 6.5%;
+display:flex;
+align-items:center;
+justify-content:space-between;
+font-size:10px;
+letter-spacing:1.6px;
+text-transform:uppercase
+}
+
+.header{
+height:88px;
+padding:0 6.5%;
+display:flex;
+align-items:center;
+justify-content:space-between;
+background:var(--cream);
+position:sticky;
+top:0;
+z-index:20;
+border-bottom:1px solid rgba(23,37,31,.08)
+}
+
+.brand{
+display:flex;
+align-items:center;
+gap:12px
+}
+
+.brand-mark{
+width:42px;
+height:42px;
+border:1px solid var(--gold);
+color:var(--gold);
+display:grid;
+place-items:center;
+font:17px var(--serif)
+}
+
+.brand-name{font-size:15px;letter-spacing:2px}
+.brand-name b{color:var(--gold)}
+
+.brand-name small{
+display:block;
+font-size:8px;
+letter-spacing:3px;
+margin-top:4px;
+color:var(--muted)
+}
+
+.nav{
+display:flex;
+align-items:center;
+gap:27px
+}
+
+.nav>a:not(.nav-cta){
+font-size:12px;
+font-weight:600;
+color:#48534b
+}
+
+.nav>a:hover{color:var(--gold)}
+
+.language{
+border:0;
+background:transparent;
+color:var(--ink);
+font:600 11px var(--sans);
+padding:8px;
+cursor:pointer
+}
+
+.nav-cta{
+background:var(--ink);
+color:#fff;
+padding:14px 19px;
+font-size:11px
+}
+
+.menu-toggle{display:none}
+
+.hero{
+min-height:650px;
+height:min(760px,calc(100vh - 122px));
+position:relative;
+display:flex;
+align-items:center;
+padding:0 10%;
+overflow:hidden;
+color:#fff;
+background:#4b493c url("https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=2200&q=85") center/cover no-repeat
+}
+
+.hero-shade{
+position:absolute;
+inset:0;
+background:linear-gradient(90deg,rgba(13,25,20,.82),rgba(13,25,20,.46) 48%,rgba(13,25,20,.08))
+}
+
+.hero-content{
+position:relative;
+z-index:1;
+max-width:660px
+}
+
+.eyebrow,.intro-label{
+display:flex;
+align-items:center;
+gap:12px;
+font-size:10px;
+letter-spacing:2px;
+font-weight:700
+}
+
+.eyebrow span:first-child,.hero-note span{
+width:30px;
+height:1px;
+background:var(--gold)
+}
+
+h1,h2,h3,p{margin-top:0}
+
+h1{
+font:600 clamp(48px,6.2vw,86px)/1.08 var(--serif);
+letter-spacing:-2px;
+margin:27px 0 22px
+}
+
+h1 em,h2 em{
+font-weight:500;
+color:var(--gold)
+}
+
+.hero-copy{
+font-size:14px;
+line-height:1.9;
+max-width:480px;
+color:#eee
+}
+
+.hero-actions{
+display:flex;
+align-items:center;
+gap:30px;
+margin-top:35px
+}
+
+.btn{
+border:0;
+display:inline-flex;
+align-items:center;
+gap:28px;
+padding:17px 22px;
+font:700 11px var(--sans);
+cursor:pointer
+}
+
+.btn-gold{
+background:var(--gold);
+color:#1b261f
+}
+
+.btn b{font-size:17px}
+.text-link{font-size:11px;color:#fff}
+
+.hero-note{
+position:absolute;
+left:6.5%;
+bottom:35px;
+display:flex;
+align-items:center;
+gap:13px;
+font-size:9px;
+letter-spacing:2px
+}
+
+.hero-index{
+position:absolute;
+right:6.5%;
+bottom:33px;
+font:14px var(--serif);
+letter-spacing:2px
+}
+
+.hero-index i{
+display:inline-block;
+width:38px;
+height:1px;
+background:var(--gold);
+vertical-align:middle;
+margin:0 10px
+}
+
+.section-wrap{
+padding-left:10%;
+padding-right:10%
+}
+
+.intro{
+display:grid;
+grid-template-columns:1fr 2.2fr .7fr;
+gap:30px;
+padding-top:105px;
+padding-bottom:100px;
+align-items:start
+}
+
+.intro-label{
+color:var(--muted);
+font-size:9px;
+letter-spacing:1.7px
+}
+
+.intro-label span:first-child{color:var(--gold)}
+
+h2{
+font:600 clamp(34px,4vw,54px)/1.16 var(--serif);
+letter-spacing:-1px;
+margin:20px 0
+}
+
+.intro-main p,.about-text p{
+max-width:570px;
+color:#73766e;
+font-size:13px;
+line-height:2
+}
+
+.intro-stamp{
+justify-self:end;
+width:115px;
+height:115px;
+border:1px solid #d6c6a9;
+border-radius:50%;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+color:#8b7b60;
+font-size:9px;
+letter-spacing:2px;
+transform:rotate(8deg)
+}
+
+.intro-stamp b{font:600 16px var(--serif)}
+.intro-stamp span{font-size:20px;color:var(--gold)}
+
+.experiences{
+background:var(--sand);
+padding-top:90px;
+padding-bottom:100px
+}
+
+.section-heading{
+display:flex;
+align-items:end;
+justify-content:space-between;
+margin-bottom:38px
+}
+
+.section-heading h2{margin-bottom:0}
+
+.section-heading>p{
+max-width:260px;
+color:var(--muted);
+font-size:12px;
+line-height:1.8;
+margin:0 0 5px
+}
+
+.tour-grid{
+display:grid;
+grid-template-columns:1.2fr 1fr 1fr;
+gap:24px
+}
+
+.tour-large{grid-row:span 2}
+.tour-wide{grid-column:span 2}
+
+.tour-photo{
+height:225px;
+position:relative;
+background-size:cover;
+background-position:center
+}
+
+.tour-large .tour-photo{height:510px}
+
+.photo-sahara{
+background-image:url("https://images.unsplash.com/photo-1473580044384-7ba9967e16a0?auto=format&fit=crop&w=1000&q=80")
+}
+
+.photo-camel{
+background-image:url("https://images.unsplash.com/photo-1539650116574-75c0c6d73f6e?auto=format&fit=crop&w=900&q=80")
+}
+
+.photo-camp{
+background-image:url("https://images.unsplash.com/photo-1504851149312-7a075b496cc7?auto=format&fit=crop&w=900&q=80")
+}
+
+.photo-transfer{
+background-image:url("https://images.unsplash.com/photo-1512632578888-169bbbc64f33?auto=format&fit=crop&w=1200&q=80")
+}
+
+.photo-tag{
+position:absolute;
+left:18px;
+top:18px;
+color:white;
+background:#14221bbd;
+padding:8px 11px;
+font-size:8px;
+letter-spacing:1.8px
+}
+
+.tour-info{
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:18px 0 24px;
+border-bottom:1px solid var(--line);
+gap:12px
+}
+
+.tour-info h3{
+font:600 20px var(--serif);
+margin:0 0 7px
+}
+
+.tour-info p{
+font-size:11px;
+line-height:1.7;
+color:var(--muted);
+margin:0
+}
+
+.round-arrow{
+flex:0 0 37px;
+width:37px;
+height:37px;
+border:1px solid #c8b58f;
+border-radius:50%;
+display:grid;
+place-items:center;
+color:#9b7740
+}
+
+.round-arrow:hover{
+background:var(--gold);
+color:var(--ink)
+}
+
+.quote-band{
+background:var(--green);
+color:white;
+text-align:center;
+padding:78px 20px
+}
+
+.quote-mark{
+font:80px var(--serif);
+height:45px;
+color:var(--gold)
+}
+
+.quote-band p{
+font:italic 30px/1.4 var(--serif);
+max-width:700px;
+margin:15px auto 20px
+}
+
+.quote-band>span{
+font-size:9px;
+letter-spacing:2px;
+color:#d4bd96
+}
+
+.about{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10%;
+align-items:center;
+padding-top:110px;
+padding-bottom:110px
+}
+
+.about-image{
+position:relative;
+padding:0 35px 35px 0
+}
+
+.about-image-inner{
+height:460px;
+background:url("https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1100&q=85") center/cover
+}
+
+.about-image:after{
+content:"";
+position:absolute;
+right:0;
+bottom:0;
+width:72%;
+height:72%;
+border:1px solid var(--gold);
+z-index:-1
+}
+
+.image-caption{
+position:absolute;
+bottom:14px;
+left:20px;
+color:white;
+font-size:9px;
+letter-spacing:2px
+}
+
+.about-text p{font-size:12px}
+
+.under-link{
+display:inline-flex;
+gap:30px;
+border-bottom:1px solid var(--gold);
+padding:12px 0;
+font-size:11px;
+font-weight:700;
+margin-top:14px
+}
+
+.under-link span{color:var(--gold)}
+
+.gallery{
+padding-top:85px;
+padding-bottom:100px;
+background:#eee8dc
+}
+
+.gallery-grid{
+display:grid;
+grid-template-columns:1.2fr .8fr 1fr;
+gap:16px
+}
+
+.gallery-tile{
+height:280px;
+background-size:cover;
+background-position:center;
+position:relative
+}
+
+.gallery-tile:after{
+content:"";
+position:absolute;
+inset:0;
+background:linear-gradient(0deg,#0a140f80,transparent 55%)
+}
+
+.gallery-tile span{
+position:absolute;
+bottom:20px;
+left:20px;
+color:white;
+z-index:1;
+font-size:9px;
+letter-spacing:2px
+}
+
+.gallery-one{
+background-image:url("https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=900&q=80")
+}
+
+.gallery-two{
+background-image:url("https://images.unsplash.com/photo-1473580044384-7ba9967e16a0?auto=format&fit=crop&w=900&q=80")
+}
+
+.gallery-three{
+background-image:url("https://images.unsplash.com/photo-1504851149312-7a075b496cc7?auto=format&fit=crop&w=900&q=80")
+}
+
+.contact{
+background:var(--ink);
+color:white;
+padding:95px 10%
+}
+
+.contact-inner{
+max-width:850px;
+margin:auto
+}
+
+.contact h2{
+font-size:clamp(46px,6vw,72px);
+margin:22px 0
+}
+
+.contact-inner>p{
+max-width:470px;
+color:#bdc1b9;
+font-size:13px;
+line-height:1.9;
+margin-bottom:38px
+}
+
+.contact-form{
+border-top:1px solid #ffffff33;
+padding-top:28px
+}
+
+.form-row{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:25px
+}
+
+.contact-form label{
+display:block;
+margin-bottom:22px
+}
+
+.contact-form label>span{
+display:block;
+font-size:10px;
+color:#d4bd96;
+margin-bottom:10px
+}
+
+.contact-form input,.contact-form select,.contact-form textarea{
+width:100%;
+border:0;
+border-bottom:1px solid #ffffff4d;
+background:transparent;
+color:white;
+padding:12px 0;
+font:12px var(--sans);
+outline:none;
+border-radius:0
+}
+
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus{
+border-color:var(--gold)
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder{
+color:#818b83
+}
+
+.contact-form select option{color:var(--ink)}
+.contact-form textarea{resize:vertical}
+.submit-btn{margin-top:5px}
+
+.form-hint{
+font-size:10px;
+color:#aab1a9;
+margin:18px 0 0;
+line-height:1.7
+}
+
+.footer{
+background:#101b16;
+color:white;
+padding:42px 6.5% 20px
+}
+
+.footer-brand{margin-bottom:20px}
+
+.footer>p{
+font-size:11px;
+color:#aab1a9
+}
+
+.footer-bottom{
+border-top:1px solid #ffffff26;
+margin-top:30px;
+padding-top:18px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+color:#9ca59d;
+font-size:9px
+}
+
+.footer-bottom div{
+display:flex;
+gap:22px
+}
+
+.footer-bottom a:hover{color:var(--gold)}
+.back-top{color:var(--gold)}
+
+
+/* ARABISCHE SPRACHE */
+
+html[dir="rtl"] body{
+direction:rtl;
+text-align:right
+}
+
+html[dir="rtl"] .topline{
+direction:rtl
+}
+
+html[dir="rtl"] .header{
+direction:rtl
+}
+
+html[dir="rtl"] .nav{
+direction:rtl
+}
+
+html[dir="rtl"] .hero{
+direction:rtl
+}
+
+html[dir="rtl"] .hero-shade{
+background:linear-gradient(270deg,rgba(13,25,20,.82),rgba(13,25,20,.46) 48%,rgba(13,25,20,.08))
+}
+
+html[dir="rtl"] .hero-content,
+html[dir="rtl"] .about-text,
+html[dir="rtl"] .contact-inner{
+text-align:right
+}
+
+html[dir="rtl"] .hero-actions{
+flex-direction:row
+}
+
+html[dir="rtl"] .hero-note{
+left:auto;
+right:6.5%
+}
+
+html[dir="rtl"] .hero-index{
+right:auto;
+left:6.5%
+}
+
+html[dir="rtl"] .intro{
+direction:rtl
+}
+
+html[dir="rtl"] .intro-stamp{
+justify-self:start
+}
+
+html[dir="rtl"] .section-heading{
+direction:rtl
+}
+
+html[dir="rtl"] .tour-grid{
+direction:rtl
+}
+
+html[dir="rtl"] .tour-info{
+direction:rtl
+}
+
+html[dir="rtl"] .photo-tag{
+left:auto;
+right:18px
+}
+
+html[dir="rtl"] .about{
+direction:rtl
+}
+
+html[dir="rtl"] .about-image{
+padding:0 0 35px 35px
+}
+
+html[dir="rtl"] .about-image:after{
+right:auto;
+left:0
+}
+
+html[dir="rtl"] .image-caption{
+left:auto;
+right:20px
+}
+
+html[dir="rtl"] .gallery-grid{
+direction:rtl
+}
+
+html[dir="rtl"] .gallery-tile span{
+left:auto;
+right:20px
+}
+
+html[dir="rtl"] .contact-form input,
+html[dir="rtl"] .contact-form select,
+html[dir="rtl"] .contact-form textarea{
+text-align:right
+}
+
+html[dir="rtl"] .footer{
+direction:rtl
+}
+
+html[dir="rtl"] .footer-bottom{
+direction:rtl
+}
+
+
+/* TABLET */
+
+@media(max-width:900px){
+
+.nav{gap:14px}
+
+.section-wrap{
+padding-left:7%;
+padding-right:7%
+}
+
+.intro{
+grid-template-columns:.7fr 2fr
+}
+
+.intro-stamp{display:none}
+
+.tour-grid{
+grid-template-columns:1fr 1fr
+}
+
+.tour-large{grid-row:auto}
+
+.tour-large .tour-photo{height:280px}
+
+.tour-wide{grid-column:span 2}
+
+.about{gap:6%}
+
+}
+
+
+/* MOBIL */
+
+@media(max-width:680px){
+
+.topline{
+padding:0 5%;
+font-size:8px
+}
+
+.topline span+span{display:none}
+
+.header{
+height:72px;
+padding:0 5%
+}
+
+.brand-mark{
+width:37px;
+height:37px
+}
+
+.menu-toggle{
+display:flex;
+flex-direction:column;
+gap:5px;
+background:none;
+border:0;
+padding:10px
+}
+
+.menu-toggle span{
+width:23px;
+height:1px;
+background:var(--ink)
+}
+
+.nav{
+display:none;
+position:absolute;
+top:72px;
+left:0;
+right:0;
+background:var(--cream);
+padding:20px 6% 25px;
+align-items:stretch;
+flex-direction:column;
+gap:18px;
+border-bottom:1px solid var(--line)
+}
+
+.nav.open{display:flex}
+
+.nav>a:not(.nav-cta){font-size:13px}
+
+.nav-cta{text-align:center}
+
+.language{align-self:flex-start}
+
+.hero{
+height:630px;
+min-height:560px;
+padding:0 7%;
+background-position:58% center
+}
+
+.hero-copy{font-size:13px}
+
+.hero-actions{
+gap:18px;
+flex-wrap:wrap
+}
+
+.hero-note{
+left:7%;
+bottom:25px;
+font-size:8px
+}
+
+.hero-index{
+right:7%;
+bottom:23px
+}
+
+.section-wrap{
+padding-left:7%;
+padding-right:7%
+}
+
+.intro{
+display:block;
+padding-top:72px;
+padding-bottom:72px
+}
+
+.intro-main{margin-top:28px}
+.intro-stamp{display:none}
+
+.section-heading{display:block}
+
+.section-heading>p{margin-top:16px}
+
+.experiences{
+padding-top:65px;
+padding-bottom:65px
+}
+
+.tour-grid{
+grid-template-columns:1fr;
+gap:8px
+}
+
+.tour-large,.tour-wide{
+grid-column:auto;
+grid-row:auto
+}
+
+.tour-large .tour-photo,.tour-photo{height:250px}
+
+.tour-info{padding:15px 0 20px}
+
+.quote-band{padding:60px 7%}
+
+.quote-band p{font-size:24px}
+
+.about{
+grid-template-columns:1fr;
+padding-top:70px;
+padding-bottom:70px;
+gap:40px
+}
+
+.about-image-inner{height:340px}
+
+.gallery{
+padding-top:65px;
+padding-bottom:70px
+}
+
+.gallery-grid{
+grid-template-columns:1fr 1fr
+}
+
+.gallery-tile{height:200px}
+
+.gallery-three{grid-column:span 2}
+
+.contact{padding:70px 7%}
+
+.form-row{
+grid-template-columns:1fr;
+gap:0
+}
+
+.footer{padding:36px 7% 20px}
+
+.footer-bottom{
+align-items:flex-start;
+gap:18px;
+flex-direction:column
+}
+
+.footer-bottom div{
+flex-wrap:wrap;
+gap:16px
+}
+
+h1{letter-spacing:-1px}
+
+
+/* MOBILE RTL */
+
+html[dir="rtl"] .nav{
+text-align:right
+}
+
+html[dir="rtl"] .language{
+align-self:flex-start
+}
+
+html[dir="rtl"] .hero-note{
+left:auto;
+right:7%
+}
+
+html[dir="rtl"] .hero-index{
+right:auto;
+left:7%
+}
+
+html[dir="rtl"] .about-image{
+padding:0 0 35px 25px
+}
+
+}
+
+
+/* REDUZIERTE BEWEGUNG */
+
+@media(prefers-reduced-motion:reduce){
+
+html{scroll-behavior:auto}
+
+*{transition:none!important}
+
+}
+
+
+/* FESTER WHATSAPP-BUTTON */
+
+.whatsapp-float {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 9999;
+
+  width: 60px;
+  height: 60px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #25D366;
+  color: #ffffff;
+
+  border-radius: 50%;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.whatsapp-float svg {
+  width: 34px;
+  height: 34px;
+}
+
+.whatsapp-float:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+@media (max-width: 680px) {
+  .whatsapp-float {
+    width: 54px;
+    height: 54px;
+    right: 16px;
+    bottom: 18px;
+  }
+
+  .whatsapp-float svg {
+    width: 30px;
+    height: 30px;
+  }
+}
+
+
+/* ÜBER UNS – GOLDEN DESERT TOURS */
+
+.about-values {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin: 30px 0 24px;
+  padding: 22px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.about-values div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.about-values strong {
+  color: var(--gold);
+  font: 600 19px var(--serif);
+}
+
+.about-values span {
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.about-highlight {
+  color: var(--green) !important;
+  font: italic 19px/1.5 var(--serif) !important;
+  margin-top: 24px;
+}
+
+.about-image-inner {
+  background-image: url("https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=1100&q=85");
+}
+
+@media (max-width: 680px) {
+  .about-values {
+    gap: 10px;
+  }
+
+  .about-values strong {
+    font-size: 16px;
+  }
+
+  .about-values span {
+    font-size: 9px;
+  }
+}
