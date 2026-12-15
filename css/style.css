@@ -87,13 +87,37 @@ align-items:center;
 gap:27px
 }
 
+/* NAVIGATION – GOLDENER STRICH VON INNEN NACH AUSSEN */
+
 .nav>a:not(.nav-cta){
+position:relative;
 font-size:12px;
 font-weight:600;
-color:#48534b
+color:#48534b;
+text-decoration:none;
+transition:color .25s ease
 }
 
-.nav>a:hover{color:var(--gold)}
+.nav>a:not(.nav-cta)::after{
+content:"";
+position:absolute;
+left:0;
+right:0;
+bottom:-7px;
+height:1px;
+background:var(--gold);
+transform:scaleX(0);
+transform-origin:center;
+transition:transform .3s ease
+}
+
+.nav>a:not(.nav-cta):hover{
+color:var(--gold)
+}
+
+.nav>a:not(.nav-cta):hover::after{
+transform:scaleX(1)
+}
 
 .language{
 border:0;
