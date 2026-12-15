@@ -439,7 +439,8 @@ if (contactForm) {
       email: String(formData.get("email") || "").trim(),
       interest: String(formData.get("interest") || "").trim(),
       date: String(formData.get("date") || "").trim(),
-      message: String(formData.get("message") || "").trim()
+      message: String(formData.get("message") || "").trim(),
+      language: document.documentElement.lang || "de"
     };
 
     const button = contactForm.querySelector('button[type="submit"]');
