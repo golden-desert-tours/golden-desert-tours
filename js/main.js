@@ -48,6 +48,9 @@ const translations = {
     formDate: "Reisedatum (optional)", formMessage: "Deine Nachricht",
     formSend: "Anfrage senden",
     formHint: "Deine Anfrage wird direkt an Golden Desert Tours übermittelt.",
+    formSuccess: "Vielen Dank! Deine Anfrage wurde erfolgreich übermittelt.",
+    formSavedNoEmail: "Deine Anfrage wurde gespeichert, aber die Benachrichtigungs-E-Mail konnte nicht versendet werden. Bitte kontaktiere uns zusätzlich per WhatsApp.",
+    formError: "Die Anfrage konnte nicht gespeichert werden. Bitte versuche es erneut oder kontaktiere uns per WhatsApp.",
     footerLine: "Unvergessliche Erlebnisse. Echte Erinnerungen.",
     imprint: "Impressum", privacy: "Datenschutz",
     formPlaceholder: "Deine Nachricht ...",
@@ -99,6 +102,9 @@ const translations = {
     formDate: "Travel date (optional)", formMessage: "Your message",
     formSend: "Send enquiry",
     formHint: "Your enquiry will be sent directly to Golden Desert Tours.",
+    formSuccess: "Thank you! Your enquiry has been sent successfully.",
+    formSavedNoEmail: "Your enquiry was saved, but the notification email could not be sent. Please also contact us via WhatsApp.",
+    formError: "Your enquiry could not be saved. Please try again or contact us via WhatsApp.",
     footerLine: "Unforgettable experiences. Real memories.",
     imprint: "Legal notice", privacy: "Privacy policy",
     formPlaceholder: "Your message ...",
@@ -150,6 +156,9 @@ const translations = {
     formDate: "Date du voyage (facultatif)", formMessage: "Votre message",
     formSend: "Envoyer la demande",
     formHint: "Votre demande sera envoyée directement à Golden Desert Tours.",
+    formSuccess: "Merci ! Votre demande a bien été envoyée.",
+    formSavedNoEmail: "Votre demande a été enregistrée, mais l’e-mail de notification n’a pas pu être envoyé. Contactez-nous également via WhatsApp.",
+    formError: "Votre demande n’a pas pu être enregistrée. Veuillez réessayer ou nous contacter via WhatsApp.",
     footerLine: "Des expériences inoubliables. De vrais souvenirs.",
     imprint: "Mentions légales", privacy: "Confidentialité",
     formPlaceholder: "Votre message ...",
@@ -201,6 +210,9 @@ const translations = {
     formDate: "Fecha del viaje (opcional)", formMessage: "Tu mensaje",
     formSend: "Enviar consulta",
     formHint: "Tu consulta se enviará directamente a Golden Desert Tours.",
+    formSuccess: "¡Gracias! Tu consulta se ha enviado correctamente.",
+    formSavedNoEmail: "Tu consulta se guardó, pero no se pudo enviar el correo de notificación. Contáctanos también por WhatsApp.",
+    formError: "No se pudo guardar tu consulta. Inténtalo de nuevo o contáctanos por WhatsApp.",
     footerLine: "Experiencias inolvidables. Recuerdos auténticos.",
     imprint: "Aviso legal", privacy: "Privacidad",
     formPlaceholder: "Tu mensaje ...",
@@ -252,6 +264,9 @@ const translations = {
     formDate: "تاريخ السفر (اختياري)", formMessage: "رسالتك",
     formSend: "إرسال الاستفسار",
     formHint: "سيتم إرسال استفسارك مباشرة إلى Golden Desert Tours.",
+    formSuccess: "شكراً لك! تم إرسال استفسارك بنجاح.",
+    formSavedNoEmail: "تم حفظ استفسارك، لكن تعذّر إرسال إشعار البريد الإلكتروني. يُرجى التواصل معنا أيضاً عبر واتساب.",
+    formError: "تعذّر حفظ استفسارك. يُرجى المحاولة مرة أخرى أو التواصل معنا عبر واتساب.",
     footerLine: "تجارب لا تُنسى. ذكريات حقيقية.",
     imprint: "بيانات قانونية", privacy: "سياسة الخصوصية",
     formPlaceholder: "اكتب رسالتك هنا ...",
@@ -468,12 +483,20 @@ if (contactForm) {
         );
       }
 
-      alert("Vielen Dank! Deine Anfrage wurde erfolgreich übermittelt.");
+      const currentTexts = translations[languageSelect?.value || "de"] || translations.de;
+
+      if (result.email_sent === false) {
+        alert(currentTexts.formSavedNoEmail);
+      } else {
+        alert(currentTexts.formSuccess);
+      }
+
       contactForm.reset();
 
     } catch (error) {
       console.error("Fehler beim Senden:", error);
-      alert("Die Anfrage konnte nicht gesendet werden. Bitte versuche es erneut.");
+      const currentTexts = translations[languageSelect?.value || "de"] || translations.de;
+      alert(currentTexts.formError);
 
     } finally {
       if (button) {
