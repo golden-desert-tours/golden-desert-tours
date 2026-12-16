@@ -111,11 +111,13 @@ transform-origin:center;
 transition:transform .3s ease
 }
 
-.nav>a:not(.nav-cta):hover{
+.nav>a:not(.nav-cta):hover,
+.nav>a:not(.nav-cta).active{
 color:var(--gold)
 }
 
-.nav>a:not(.nav-cta):hover::after{
+.nav>a:not(.nav-cta):hover::after,
+.nav>a:not(.nav-cta).active::after{
 transform:scaleX(1)
 }
 
