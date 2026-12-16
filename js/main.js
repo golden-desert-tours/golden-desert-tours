@@ -6,7 +6,7 @@ const translations = {
   de: {
     topline: "Dein Abenteuer beginnt in Marokko",
     navHome: "Start", navTours: "Erlebnisse", navAbout: "Über uns",
-    navGallery: "Galerie", navContact: "Kontakt", navCta: "Anfrage senden",
+    navGallery: "Galerie", navPrices: "Touren", navContact: "Kontakt", navCta: "Anfrage senden",
     heroEyebrow: "AUTHENTISCHE ERLEBNISSE IN MAROKKO",
     heroTitle: "Wo die Wüste<br><em>deine Geschichte</em><br>schreibt.",
     heroCopy: "Erlebe die Magie der Sahara – auf vier Rädern, auf dem Rücken eines Kamels oder unter einem unvergesslichen Sternenhimmel.",
@@ -61,7 +61,7 @@ const translations = {
   en: {
     topline: "Your adventure begins in Morocco",
     navHome: "Home", navTours: "Experiences", navAbout: "About us",
-    navGallery: "Gallery", navContact: "Contact", navCta: "Send an enquiry",
+    navGallery: "Gallery", navPrices: "Tours", navContact: "Contact", navCta: "Send an enquiry",
     heroEyebrow: "AUTHENTIC EXPERIENCES IN MOROCCO",
     heroTitle: "Where the desert<br><em>writes your story.</em>",
     heroCopy: "Experience the magic of the Sahara – by 4x4, on camelback or beneath an unforgettable starry sky.",
@@ -116,7 +116,7 @@ const translations = {
   fr: {
     topline: "Votre aventure commence au Maroc",
     navHome: "Accueil", navTours: "Expériences", navAbout: "À propos",
-    navGallery: "Galerie", navContact: "Contact", navCta: "Envoyer une demande",
+    navGallery: "Galerie", navPrices: "Circuits", navContact: "Contact", navCta: "Envoyer une demande",
     heroEyebrow: "EXPÉRIENCES AUTHENTIQUES AU MAROC",
     heroTitle: "Là où le désert<br><em>écrit votre histoire.</em>",
     heroCopy: "Découvrez la magie du Sahara en 4x4, à dos de chameau ou sous un ciel étoilé.",
@@ -171,7 +171,7 @@ const translations = {
   es: {
     topline: "Tu aventura comienza en Marruecos",
     navHome: "Inicio", navTours: "Experiencias", navAbout: "Sobre nosotros",
-    navGallery: "Galería", navContact: "Contacto", navCta: "Enviar consulta",
+    navGallery: "Galería", navPrices: "Tours", navContact: "Contacto", navCta: "Enviar consulta",
     heroEyebrow: "EXPERIENCIAS AUTÉNTICAS EN MARRUECOS",
     heroTitle: "Donde el desierto<br><em>escribe tu historia.</em>",
     heroCopy: "Vive la magia del Sáhara en 4x4, a lomos de un camello o bajo un cielo estrellado.",
@@ -226,7 +226,7 @@ const translations = {
   ar: {
     topline: "مغامرتك تبدأ في المغرب",
     navHome: "الرئيسية", navTours: "التجارب", navAbout: "من نحن",
-    navGallery: "معرض الصور", navContact: "اتصل بنا", navCta: "أرسل استفسارك",
+    navGallery: "معرض الصور", navPrices: "الجولات", navContact: "اتصل بنا", navCta: "أرسل استفسارك",
     heroEyebrow: "تجارب أصيلة في المغرب",
     heroTitle: "حيث تكتب الصحراء<br><em>قصتك الخاصة.</em>",
     heroCopy: "اكتشف سحر الصحراء الكبرى بسيارة الدفع الرباعي أو على ظهر الجمل أو تحت سماء مرصعة بالنجوم.",
