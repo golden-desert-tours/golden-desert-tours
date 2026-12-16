@@ -25,18 +25,25 @@ async function load(){
  try{
   const response=await fetch(API+"/api/admin/bewertungen",{headers:auth()});
   if(!response.ok)throw new Error(response.status===401?"Schlüssel ist falsch.":"Admin-Zugriff nicht verfügbar ("+response.status+").");
-  const entries=await response.json();const pending=entries.filter(x=>x.status==="pending");
-  statusBox.textContent=pending.length+" offene Bewertung(en).";
-  if(!pending.length){statusBox.textContent="Keine offenen Bewertungen.";return;}
-  pending.forEach(entry=>{
+  const entries=await response.json();
+  statusBox.textContent=entries.length+" Bewertung(en) insgesamt.";
+  if(!entries.length){statusBox.textContent="Noch keine Bewertungen vorhanden.";return;}
+  entries.forEach(entry=>{
    const card=document.createElement("article");card.className="review";
+   const statusLabels={pending:"Wartet auf Freigabe",approved:"Freigegeben",rejected:"Abgelehnt"};
    const heading=document.createElement("h3");heading.textContent=entry.name+" · "+"★".repeat(entry.rating)+"☆".repeat(5-entry.rating);
-   const meta=document.createElement("p");meta.className="muted";meta.textContent="Sprache: "+entry.language+" · "+new Date(entry.eingegangen_am).toLocaleString();
+   const meta=document.createElement("p");meta.className="muted";meta.textContent=(statusLabels[entry.status]||entry.status)+" · Sprache: "+entry.language+" · "+new Date(entry.eingegangen_am).toLocaleString();
    const body=document.createElement("p");body.textContent=entry.comment;
-   const approve=document.createElement("button");approve.textContent="Freigeben";
-   const reject=document.createElement("button");reject.textContent="Ablehnen";reject.className="reject";
-   approve.onclick=()=>moderate(entry.id,"freigeben",card);reject.onclick=()=>moderate(entry.id,"ablehnen",card);
-   card.append(heading,meta,body,approve,reject);items.appendChild(card);
+   card.append(heading,meta,body);
+   if(entry.status==="pending"){
+    const approve=document.createElement("button");approve.textContent="Freigeben";
+    const reject=document.createElement("button");reject.textContent="Ablehnen";reject.className="reject";
+    approve.onclick=()=>moderate(entry.id,"freigeben",card);reject.onclick=()=>moderate(entry.id,"ablehnen",card);
+    card.append(approve,reject);
+   }
+   const remove=document.createElement("button");remove.textContent="Endgültig löschen";remove.className="reject";
+   remove.onclick=()=>deleteReview(entry.id,card);
+   card.append(remove);items.appendChild(card);
   });
  }catch(error){statusBox.textContent=error.message;}
 }
@@ -44,7 +51,17 @@ async function moderate(id,action,card){
  try{
   const response=await fetch(API+"/api/admin/bewertungen/"+encodeURIComponent(id)+"/"+action,{method:"POST",headers:auth()});
   const result=await response.json();if(!response.ok)throw new Error(result.detail||"Aktion fehlgeschlagen.");
-  card.remove();statusBox.textContent=action==="freigeben"?"Bewertung freigegeben und Übersetzungen erstellt.":"Bewertung abgelehnt.";
+  statusBox.textContent=action==="freigeben"?"Bewertung freigegeben und Übersetzungen erstellt.":"Bewertung abgelehnt.";
+  await load();
+ }catch(error){statusBox.textContent=error.message;}
+}
+async function deleteReview(id,card){
+ if(!confirm("Diese Bewertung wirklich endgültig löschen? Sie kann danach nicht wiederhergestellt werden."))return;
+ try{
+  const response=await fetch(API+"/api/admin/bewertungen/"+encodeURIComponent(id),{method:"DELETE",headers:auth()});
+  const result=await response.json();if(!response.ok)throw new Error(result.detail||"Löschen fehlgeschlagen.");
+  card.remove();statusBox.textContent="Bewertung wurde endgültig gelöscht.";
+  await load();
  }catch(error){statusBox.textContent=error.message;}
 }
 form.addEventListener("submit",event=>{event.preventDefault();sessionStorage.setItem("gdt_review_admin_token",tokenInput.value.trim());load();});
