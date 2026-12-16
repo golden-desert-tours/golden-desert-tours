@@ -12,12 +12,12 @@ input{padding:12px;width:min(100%,520px);border:1px solid #bbb}button{padding:11
 <body><main>
 <h1>Bewertungen verwalten</h1>
 <p>Neue Bewertungen prüfen und freigeben. Der Zugangsschlüssel wird nur in dieser Browser-Sitzung gespeichert.</p>
-<form id="login"><label>Admin-Schlüssel<br><input id="token" type="password" autocomplete="current-password" required></label><br><button>Anmelden / aktualisieren</button></form>
+<form id="login"><label>Admin-Schlüssel<br><input id="token" type="password" autocomplete="current-password" required></label><br><button>Anmelden / aktualisieren</button><button type="button" id="logout" hidden>Abmelden</button></form>
 <p id="status" class="status" role="status"></p><section id="items"></section>
 </main>
 <script>
 const API="https://casalivr.uber.space/goldendeserttours-api";
-const form=document.getElementById("login"),tokenInput=document.getElementById("token"),statusBox=document.getElementById("status"),items=document.getElementById("items");
+const form=document.getElementById("login"),tokenInput=document.getElementById("token"),statusBox=document.getElementById("status"),items=document.getElementById("items"),logoutButton=document.getElementById("logout");
 tokenInput.value=sessionStorage.getItem("gdt_review_admin_token")||"";
 function auth(){return {Authorization:"Bearer "+sessionStorage.getItem("gdt_review_admin_token")};}
 async function load(){
@@ -26,6 +26,7 @@ async function load(){
   const response=await fetch(API+"/api/admin/bewertungen",{headers:auth()});
   if(!response.ok)throw new Error(response.status===401?"Schlüssel ist falsch.":"Admin-Zugriff nicht verfügbar ("+response.status+").");
   const entries=await response.json();
+  logoutButton.hidden=false;
   statusBox.textContent=entries.length+" Bewertung(en) insgesamt.";
   if(!entries.length){statusBox.textContent="Noch keine Bewertungen vorhanden.";return;}
   entries.forEach(entry=>{
@@ -65,5 +66,6 @@ async function deleteReview(id,card){
  }catch(error){statusBox.textContent=error.message;}
 }
 form.addEventListener("submit",event=>{event.preventDefault();sessionStorage.setItem("gdt_review_admin_token",tokenInput.value.trim());load();});
+logoutButton.addEventListener("click",()=>{sessionStorage.removeItem("gdt_review_admin_token");tokenInput.value="";items.replaceChildren();logoutButton.hidden=true;statusBox.textContent="Du bist abgemeldet.";});
 if(tokenInput.value)load();
 </script></body></html>
