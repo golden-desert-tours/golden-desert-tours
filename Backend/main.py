@@ -71,7 +71,7 @@ BREVO_SENDER_NAME = os.getenv(
 
 NOTIFICATION_EMAIL = os.getenv(
     "NOTIFICATION_EMAIL",
-    "goldendeserttours@vodafonemail.de"
+    "mani8klein1@gmail.com"
 ).strip()
 
 
@@ -143,15 +143,6 @@ def sende_brevo_email(anfrage: KontaktAnfrage):
         <p><strong>Nachricht:</strong><br>{message}</p>
 
         <hr>
-
-        <p style="margin: 24px 0;">
-            <a href="mailto:{email}?subject=Re%3A%20Ihre%20Anfrage%20bei%20Golden%20Desert%20Tours"
-               style="display: inline-block; background-color: #174b3b; color: #ffffff;
-                      padding: 12px 22px; text-decoration: none; border-radius: 6px;
-                      font-weight: bold;">
-                Dem Kunden antworten
-            </a>
-        </p>
 
         <p style="color: #777; font-size: 12px;">
             Diese Nachricht wurde automatisch über
