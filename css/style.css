@@ -1144,11 +1144,11 @@ html[dir="rtl"] .review-form-wrap,html[dir="rtl"] .review-card{text-align:right}
 .price-category{font-size:9px;letter-spacing:1.5px;color:var(--muted)}
 .price-icon{font:30px var(--serif);color:var(--gold);margin:22px 0 10px}
 .price-card h3{font:600 22px/1.25 var(--serif);margin:0 0 10px;max-width:260px}
-.price-description{font-size:11px;line-height:1.8;color:var(--muted);margin:0 0 22px;min-height:58px}
+.price-description{font-size:15px;line-height:1.8;color:var(--muted);margin:0 0 22px;min-height:58px}
 .price-amount{display:flex;align-items:baseline;gap:9px;margin-top:auto;padding-top:8px}
 .price-amount strong{font:600 38px var(--serif);color:var(--green);letter-spacing:-1px}
-.price-amount span{font-size:10px;color:var(--muted)}
-.price-link{display:flex;justify-content:space-between;align-items:center;margin-top:18px;padding-top:15px;border-top:1px solid var(--line);font-size:10px;font-weight:700;letter-spacing:.5px;color:var(--green)}
+.price-amount span{font-size:15px;color:var(--muted)}
+.price-link{display:flex;justify-content:space-between;align-items:center;margin-top:18px;padding-top:15px;border-top:1px solid var(--line);font-size:15px;font-weight:700;letter-spacing:.5px;color:var(--green)}
 .price-link span{font-size:17px;color:var(--gold);transition:transform .25s ease}
 .price-link:hover span{transform:translate(4px,-2px)}
 .price-featured{background:var(--ink);color:#fff;border-color:var(--ink);transform:translateY(-7px)}
