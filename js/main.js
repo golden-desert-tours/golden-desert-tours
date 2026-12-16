@@ -17,6 +17,7 @@ const translations = {
     experiencesLabel: "UNSERE ERLEBNISSE",
     experiencesTitle: "Finde dein <em>Abenteuer.</em>",
     experiencesSub: "Kleine und große Momente, die Marokko unvergesslich machen.",
+    pricesLabel: "TOUREN & PREISE", pricesTitle: "Dein Wüstenabenteuer.<br><em>Dein Moment.</em>", pricesSub: "Klare Orientierung für deine Reise in die Sahara. Alle Angebote können individuell angefragt werden.", pricesNotice: "Einführungspreise – vorläufig und werden nach Rücksprache mit unserem Team bestätigt.", priceUnitVehicle: "PRO FAHRZEUG", priceUnitPerson: "PRO PERSON", price4x4Title: "Sahara 4×4 Tour", price4x4Copy: "Mit dem Geländewagen die faszinierende Wüstenlandschaft entdecken.", priceUpTo4: "bis zu 4 Gäste", priceCamelTitle: "Kamelritt bei Sonnenuntergang", priceCamelCopy: "Ein besonderer Weg durch die goldenen Dünen der Sahara.", pricePerPerson: "pro Person", priceStandardTitle: "Standard Wüstencamp", priceStandardCopy: "Eine Nacht mitten in der Wüste – unter einem weiten Sternenhimmel.", pricePerNight: "pro Person / Nacht", priceLuxuryTitle: "Luxury Wüstencamp", priceLuxuryCopy: "Eine besondere Wüstennacht mit einem Hauch mehr Komfort.", pricePopular: "BESONDERES ERLEBNIS", priceTransferTitle: "Flughafentransfer", priceTransferCopy: "Privater Transfer zwischen dem Flughafen Errachidia und Merzouga.", priceOneWay: "einfache Fahrt", priceAsk: "Jetzt anfragen <span>↗</span>", pricesFootnote: "Hinweis: Die Preise sind vorläufige Richtwerte. Verfügbarkeit, genaue Leistungen und endgültiger Preis werden vor jeder Buchung persönlich bestätigt."
     tour1Title: "Sahara 4×4 Touren",
     tour1Copy: "Entdecke die Weite der Wüste und ihre faszinierenden Landschaften im Geländewagen.",
     tour2Title: "Kamelritte",
@@ -71,6 +72,7 @@ const translations = {
     experiencesLabel: "OUR EXPERIENCES",
     experiencesTitle: "Find your <em>adventure.</em>",
     experiencesSub: "Moments big and small that make Morocco unforgettable.",
+    pricesLabel: "TOURS & PRICES", pricesTitle: "Your desert adventure.<br><em>Your moment.</em>", pricesSub: "A clear guide for your Sahara trip. Every experience can be requested individually.", pricesNotice: "Introductory prices – provisional and subject to confirmation with our local team.", priceUnitVehicle: "PER VEHICLE", priceUnitPerson: "PER PERSON", price4x4Title: "Sahara 4×4 Tour", price4x4Copy: "Discover the fascinating desert landscape in a 4×4 vehicle.", priceUpTo4: "up to 4 guests", priceCamelTitle: "Sunset Camel Ride", priceCamelCopy: "A special journey through the golden dunes of the Sahara.", pricePerPerson: "per person", priceStandardTitle: "Standard Desert Camp", priceStandardCopy: "A night in the heart of the desert beneath a vast starry sky.", pricePerNight: "per person / night", priceLuxuryTitle: "Luxury Desert Camp", priceLuxuryCopy: "A special night in the desert with an extra touch of comfort.", pricePopular: "SPECIAL EXPERIENCE", priceTransferTitle: "Airport Transfer", priceTransferCopy: "Private transfer between Errachidia Airport and Merzouga.", priceOneWay: "one way", priceAsk: "Enquire now <span>↗</span>", pricesFootnote: "Please note: Prices are provisional estimates. Availability, exact inclusions and the final price will be confirmed personally before booking."
     tour1Title: "Sahara 4×4 Tours",
     tour1Copy: "Explore the vast desert and its fascinating landscapes by 4x4.",
     tour2Title: "Camel Rides",
@@ -125,6 +127,7 @@ const translations = {
     experiencesLabel: "NOS EXPÉRIENCES",
     experiencesTitle: "Trouvez votre <em>aventure.</em>",
     experiencesSub: "Des moments uniques qui rendent le Maroc inoubliable.",
+    pricesLabel: "EXCURSIONS & TARIFS", pricesTitle: "Votre aventure dans le désert.<br><em>Votre moment.</em>", pricesSub: "Un aperçu clair pour votre voyage dans le Sahara. Chaque expérience peut être demandée individuellement.", pricesNotice: "Tarifs de lancement – provisoires et à confirmer avec notre équipe locale.", priceUnitVehicle: "PAR VÉHICULE", priceUnitPerson: "PAR PERSONNE", price4x4Title: "Excursion Sahara en 4×4", price4x4Copy: "Découvrez les paysages fascinants du désert en véhicule 4×4.", priceUpTo4: "jusqu'à 4 voyageurs", priceCamelTitle: "Balade à dos de chameau au coucher du soleil", priceCamelCopy: "Un moment unique à travers les dunes dorées du Sahara.", pricePerPerson: "par personne", priceStandardTitle: "Campement standard", priceStandardCopy: "Une nuit au cœur du désert sous un magnifique ciel étoilé.", pricePerNight: "par personne / nuit", priceLuxuryTitle: "Campement de luxe", priceLuxuryCopy: "Une nuit spéciale dans le désert avec un confort supplémentaire.", pricePopular: "EXPÉRIENCE SPÉCIALE", priceTransferTitle: "Transfert aéroport", priceTransferCopy: "Transfert privé entre l'aéroport d'Errachidia et Merzouga.", priceOneWay: "aller simple", priceAsk: "Demander maintenant <span>↗</span>", pricesFootnote: "À noter : les tarifs sont provisoires. La disponibilité, les prestations exactes et le prix final seront confirmés avant toute réservation."
     tour1Title: "Excursions Sahara en 4×4",
     tour1Copy: "Explorez le désert et ses paysages fascinants en 4x4.",
     tour2Title: "Balades à dos de chameau",
@@ -179,6 +182,7 @@ const translations = {
     experiencesLabel: "NUESTRAS EXPERIENCIAS",
     experiencesTitle: "Encuentra tu <em>aventura.</em>",
     experiencesSub: "Momentos inolvidables en Marruecos.",
+    pricesLabel: "EXCURSIONES Y PRECIOS", pricesTitle: "Tu aventura en el desierto.<br><em>Tu momento.</em>", pricesSub: "Una guía clara para tu viaje al Sáhara. Puedes consultar cada experiencia por separado.", pricesNotice: "Precios de lanzamiento: provisionales y sujetos a confirmación con nuestro equipo local.", priceUnitVehicle: "POR VEHÍCULO", priceUnitPerson: "POR PERSONA", price4x4Title: "Excursión 4×4 por el Sáhara", price4x4Copy: "Descubre los fascinantes paisajes del desierto en un vehículo 4×4.", priceUpTo4: "hasta 4 viajeros", priceCamelTitle: "Paseo en camello al atardecer", priceCamelCopy: "Un recorrido especial por las dunas doradas del Sáhara.", pricePerPerson: "por persona", priceStandardTitle: "Campamento estándar", priceStandardCopy: "Una noche en el corazón del desierto bajo un cielo lleno de estrellas.", pricePerNight: "por persona / noche", priceLuxuryTitle: "Campamento de lujo", priceLuxuryCopy: "Una noche especial en el desierto con un extra de comodidad.", pricePopular: "EXPERIENCIA ESPECIAL", priceTransferTitle: "Traslado al aeropuerto", priceTransferCopy: "Traslado privado entre el aeropuerto de Errachidia y Merzouga.", priceOneWay: "solo ida", priceAsk: "Solicitar ahora <span>↗</span>", pricesFootnote: "Nota: Los precios son orientativos y provisionales. La disponibilidad, los servicios incluidos y el precio final se confirmarán personalmente antes de reservar."
     tour1Title: "Excursiones 4×4 por el Sáhara",
     tour1Copy: "Descubre el desierto y sus paisajes en un vehículo todoterreno.",
     tour2Title: "Paseos en camello",
@@ -233,6 +237,7 @@ const translations = {
     experiencesLabel: "تجاربنا",
     experiencesTitle: "اختر <em>مغامرتك.</em>",
     experiencesSub: "لحظات لا تُنسى في المغرب.",
+    pricesLabel: "الجولات والأسعار", pricesTitle: "مغامرتك في الصحراء.<br><em>لحظتك الخاصة.</em>", pricesSub: "دليل واضح لرحلتك إلى الصحراء الكبرى. يمكنك الاستفسار عن كل تجربة بشكل منفصل.", pricesNotice: "أسعار افتتاحية مؤقتة، وتخضع للتأكيد بعد التشاور مع فريقنا المحلي.", priceUnitVehicle: "لكل سيارة", priceUnitPerson: "للشخص الواحد", price4x4Title: "جولة صحراوية بسيارة 4×4", price4x4Copy: "اكتشف المناظر الصحراوية الساحرة بسيارة دفع رباعي.", priceUpTo4: "حتى 4 ضيوف", priceCamelTitle: "ركوب الجمال وقت الغروب", priceCamelCopy: "رحلة مميزة بين الكثبان الذهبية للصحراء الكبرى.", pricePerPerson: "للشخص الواحد", priceStandardTitle: "مخيم صحراوي عادي", priceStandardCopy: "ليلة في قلب الصحراء تحت سماء مرصعة بالنجوم.", pricePerNight: "للشخص / الليلة", priceLuxuryTitle: "مخيم صحراوي فاخر", priceLuxuryCopy: "ليلة مميزة في الصحراء مع مزيد من الراحة.", pricePopular: "تجربة مميزة", priceTransferTitle: "النقل من المطار", priceTransferCopy: "نقل خاص بين مطار الرشيدية ومرزوكة.", priceOneWay: "اتجاه واحد", priceAsk: "استفسر الآن <span>↗</span>", pricesFootnote: "ملاحظة: الأسعار تقديرية ومؤقتة. سيتم تأكيد التوفر والخدمات الدقيقة والسعر النهائي بشكل شخصي قبل الحجز."
     tour1Title: "رحلات الصحراء بسيارات الدفع الرباعي",
     tour1Copy: "اكتشف الصحراء ومناظرها الطبيعية بسيارة دفع رباعي.",
     tour2Title: "رحلات على ظهور الجمال",
@@ -585,3 +590,18 @@ if (reviewForm) {
 languageSelect?.addEventListener("change", () => { updateReviewLabels(); loadReviews(); });
 updateReviewLabels();
 loadReviews();
+
+
+// Sanfte Einblendung der Preiskarten beim Scrollen
+if ("IntersectionObserver" in window) {
+  const priceCards = document.querySelectorAll(".price-card");
+  const priceObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("price-visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  priceCards.forEach(card => priceObserver.observe(card));
+}
