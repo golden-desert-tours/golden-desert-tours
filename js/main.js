@@ -605,3 +605,61 @@ if ("IntersectionObserver" in window) {
   }, { threshold: 0.12 });
   priceCards.forEach(card => priceObserver.observe(card));
 }
+
+
+// Fotogalerie mit Großansicht und Vor-/Zurück-Navigation
+(() => {
+  const photos = ["Aérodrome Errachidia-Moulay Ali Chérif.webp","autocrossfahrer.jpg","autofahrerinmitkurzenhosen.jpg","autostrassemitwueste.jpg","einkamelinderwueste.jpg","einwegzumzelt.jpg","eurofraumitkopftuchundkamel.jpg","eurofrausitzaufeinpferd.jpg","eurojepfahrerinderwueste.jpg","eurokamelreiterinderwueste.jpg","fraureitetaufeinpferdinderwueste.jpg","fuenfkamelreiterinderwueste.jpg","kameleinderwueste.jpg","kamelfuehrerunddiereiter.jpg","kamelreiter.jpg","motorradfahrer2.jpg","motorradfahrerinderwueste.jpg","nachtstanzenumdasfeuer.jpg","nahaufnahmedervierkamelreiter.jpg","nurduenen.jpg","riesenkaravane.jpg","schoeneshausinderwueste.jpg","siebenkamelreiter.jpg","sonnenuntergangmit baueme.jpg","sonnenuntergangmitKamelreiter.jpg","sonnenuntergangundzelte.jpg","vierkamelreiter.jpg","wohnzimmerinderwueste.jpg","wuestenaraberspielmitsandimsonnenuntergang.jpg","zelteinderwuese.jpg","zweiarabermithandyinderwueste.jpg","zweieurofrauenreitenaufkamel.jpg","zweieuromaennerschauensichdenuntergangan.jpg","zweikamelreiter.jpg"];
+  const grid = document.getElementById("galleryGrid");
+  const lightbox = document.getElementById("galleryLightbox");
+  const largeImage = document.getElementById("galleryLightboxImage");
+  const counter = document.getElementById("galleryCounter");
+  if (!grid || !lightbox || !largeImage || !counter) return;
+
+  let currentPhoto = 0;
+
+  photos.forEach((filename, index) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "gallery-tile";
+    button.setAttribute("aria-label", `Foto ${index + 1} groß anzeigen`);
+
+    const img = document.createElement("img");
+    img.src = "images/" + encodeURIComponent(filename);
+    img.alt = `Golden Desert Tours – Sahara-Foto ${index + 1}`;
+    img.loading = index < 8 ? "eager" : "lazy";
+    img.decoding = "async";
+    button.appendChild(img);
+
+    button.addEventListener("click", () => {
+      currentPhoto = index;
+      showPhoto();
+      lightbox.showModal();
+    });
+    grid.appendChild(button);
+  });
+
+  function showPhoto() {
+    largeImage.src = "images/" + encodeURIComponent(photos[currentPhoto]);
+    largeImage.alt = `Sahara-Foto ${currentPhoto + 1} von ${photos.length}`;
+    counter.textContent = `${currentPhoto + 1} / ${photos.length}`;
+  }
+
+  function movePhoto(direction) {
+    currentPhoto = (currentPhoto + direction + photos.length) % photos.length;
+    showPhoto();
+  }
+
+  document.getElementById("galleryClose")?.addEventListener("click", () => lightbox.close());
+  document.getElementById("galleryPrev")?.addEventListener("click", () => movePhoto(-1));
+  document.getElementById("galleryNext")?.addEventListener("click", () => movePhoto(1));
+
+  lightbox.addEventListener("click", event => {
+    if (event.target === lightbox) lightbox.close();
+  });
+
+  lightbox.addEventListener("keydown", event => {
+    if (event.key === "ArrowLeft") movePhoto(-1);
+    if (event.key === "ArrowRight") movePhoto(1);
+  });
+})();
