@@ -495,45 +495,105 @@ background:#eee8dc
 
 .gallery-grid{
 display:grid;
-grid-template-columns:1.2fr .8fr 1fr;
-gap:16px
+grid-template-columns:repeat(4,minmax(0,1fr));
+gap:14px
 }
 
 .gallery-tile{
-height:280px;
-background-size:cover;
-background-position:center;
-position:relative
+display:block;
+width:100%;
+height:230px;
+padding:0;
+border:0;
+background:#ddd;
+position:relative;
+overflow:hidden;
+cursor:zoom-in
 }
 
-.gallery-tile:after{
-content:"";
+.gallery-tile img{
+display:block;
+width:100%;
+height:100%;
+object-fit:cover;
+transition:transform .45s ease
+}
+
+.gallery-tile:hover img{transform:scale(1.06)}
+
+.gallery-lightbox{
+width:min(92vw,1100px);
+max-width:none;
+max-height:92vh;
+padding:48px 64px 42px;
+border:0;
+background:#101712;
+color:#fff;
+overflow:hidden
+}
+
+.gallery-lightbox::backdrop{background:rgba(0,0,0,.88)}
+
+.gallery-lightbox img{
+display:block;
+max-width:100%;
+max-height:calc(92vh - 105px);
+width:auto;
+height:auto;
+margin:auto;
+object-fit:contain
+}
+
+.gallery-close,.gallery-nav{
 position:absolute;
-inset:0;
-background:linear-gradient(0deg,#0a140f80,transparent 55%)
+border:1px solid #ffffff66;
+background:#17251fdd;
+color:#fff;
+cursor:pointer;
+display:grid;
+place-items:center
 }
 
-.gallery-tile span{
-position:absolute;
-bottom:20px;
-left:20px;
-color:white;
-z-index:1;
-font-size:9px;
-letter-spacing:2px
+.gallery-close{
+top:12px;
+right:14px;
+width:38px;
+height:38px;
+border-radius:50%;
+font-size:27px
 }
 
-.gallery-one{
-background-image:url("../images/nurduenen.jpg")
+.gallery-nav{
+top:50%;
+transform:translateY(-50%);
+width:42px;
+height:52px;
+border-radius:3px;
+font-size:34px
 }
 
-.gallery-two{
-background-image:url("../images/sonnenuntergangmitKamelreiter.jpg")
+.gallery-prev{left:12px}
+.gallery-next{right:12px}
+.gallery-counter{
+margin-top:12px;
+text-align:center;
+font-size:12px;
+letter-spacing:1px;
+color:#e8d8bd
 }
 
-.gallery-three{
-background-image:url("../images/nachtstanzenumdasfeuer.jpg");
-background-position:center 75%;
+@media(max-width:900px){
+.gallery-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.gallery-tile{height:210px}
+}
+
+@media(max-width:680px){
+.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.gallery-tile{height:170px}
+.gallery-lightbox{width:100vw;max-width:100vw;max-height:100vh;padding:54px 42px 38px}
+.gallery-lightbox img{max-height:calc(100vh - 120px)}
+.gallery-prev{left:5px}
+.gallery-next{right:5px}
 }
 
 .contact{
@@ -940,7 +1000,7 @@ grid-template-columns:1fr 1fr
 
 .gallery-tile{height:200px}
 
-.gallery-three{grid-column:span 2}
+
 
 .contact{padding:70px 7%}
 
