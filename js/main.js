@@ -433,6 +433,19 @@ if (menuToggle && mainNav) {
   }
 })();
 
+// Mobiles Social-Menü: Instagram und YouTube auf-/zuklappen
+(() => {
+  const toggle = document.getElementById("shareToggle");
+  const links = document.getElementById("socialLinks");
+  if (!toggle || !links) return;
+
+  toggle.addEventListener("click", () => {
+    const isOpen = toggle.getAttribute("aria-expanded") === "true";
+    toggle.setAttribute("aria-expanded", String(!isOpen));
+    links.hidden = isOpen;
+  });
+})();
+
 // Jahreszahl im Footer
 const yearElement = document.getElementById("year");
 
