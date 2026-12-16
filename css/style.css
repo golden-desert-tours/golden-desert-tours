@@ -1126,3 +1126,43 @@ html{scroll-behavior:auto}
 .review-message.success{color:#246b42}.review-message.error{color:#a52c2c}
 html[dir="rtl"] .review-form-wrap,html[dir="rtl"] .review-card{text-align:right}
 @media(max-width:680px){.reviews{padding-top:65px;padding-bottom:70px}.reviews-list{grid-template-columns:1fr}.review-form-wrap{padding:22px}.review-form{grid-template-columns:1fr}.review-comment{grid-column:auto}}
+
+
+/* TOUR-PREISE – WARMER EDITORIAL LOOK & SANFTE ANIMATIONEN */
+.pricing{padding-top:100px;padding-bottom:110px;position:relative;overflow:hidden}
+.pricing:before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(198,154,85,.12),transparent 68%);top:120px;right:-230px;pointer-events:none}
+.price-note{display:flex;align-items:center;gap:12px;margin:28px 0 30px;padding:14px 18px;border:1px solid rgba(198,154,85,.38);background:rgba(198,154,85,.08);color:#756044;font-size:11px;line-height:1.6}
+.price-note-icon{font-size:20px;color:var(--gold)}
+.price-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;position:relative}
+.price-card{position:relative;display:flex;flex-direction:column;min-height:330px;padding:27px 25px 23px;background:#fff;border:1px solid rgba(23,37,31,.1);box-shadow:0 12px 35px rgba(23,37,31,.045);overflow:hidden;transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease;animation:priceRise .7s both}
+.price-card:nth-child(2){animation-delay:.08s}.price-card:nth-child(3){animation-delay:.16s}.price-card:nth-child(4){animation-delay:.24s}.price-card:nth-child(5){animation-delay:.32s}
+.price-card:after{content:"";position:absolute;inset:auto -35px -75px auto;width:150px;height:150px;border:1px solid rgba(198,154,85,.16);border-radius:50%;transition:transform .5s ease}
+.price-card:hover{transform:translateY(-8px);box-shadow:0 22px 48px rgba(23,37,31,.12);border-color:rgba(198,154,85,.55)}
+.price-card:hover:after{transform:scale(1.35)}
+.price-card-top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:15px}
+.price-number{font:italic 16px var(--serif);color:var(--gold)}
+.price-category{font-size:9px;letter-spacing:1.5px;color:var(--muted)}
+.price-icon{font:30px var(--serif);color:var(--gold);margin:22px 0 10px}
+.price-card h3{font:600 22px/1.25 var(--serif);margin:0 0 10px;max-width:260px}
+.price-description{font-size:11px;line-height:1.8;color:var(--muted);margin:0 0 22px;min-height:58px}
+.price-amount{display:flex;align-items:baseline;gap:9px;margin-top:auto;padding-top:8px}
+.price-amount strong{font:600 38px var(--serif);color:var(--green);letter-spacing:-1px}
+.price-amount span{font-size:10px;color:var(--muted)}
+.price-link{display:flex;justify-content:space-between;align-items:center;margin-top:18px;padding-top:15px;border-top:1px solid var(--line);font-size:10px;font-weight:700;letter-spacing:.5px;color:var(--green)}
+.price-link span{font-size:17px;color:var(--gold);transition:transform .25s ease}
+.price-link:hover span{transform:translate(4px,-2px)}
+.price-featured{background:var(--ink);color:#fff;border-color:var(--ink);transform:translateY(-7px)}
+.price-featured:hover{transform:translateY(-14px)}
+.price-featured .price-card-top{border-color:#ffffff30}
+.price-featured .price-category,.price-featured .price-description,.price-featured .price-amount span{color:#c1c6bd}
+.price-featured .price-amount strong,.price-featured .price-link{color:#f0d7ad}
+.price-featured .price-link{border-color:#ffffff30}
+.price-featured .price-icon{color:#e0b875}
+.price-ribbon{position:absolute;top:0;right:0;background:var(--gold);color:#17251f;padding:8px 13px;font-size:8px;letter-spacing:1px;font-weight:700}
+.price-featured .price-number{color:#e0b875}
+.price-transfer{grid-column:2}
+.pricing-footnote{max-width:760px;margin:25px 0 0;color:var(--muted);font-size:10px;line-height:1.8}
+@keyframes priceRise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:900px){.price-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.price-transfer{grid-column:auto}.price-featured{transform:none}.price-featured:hover{transform:translateY(-8px)}}
+@media(max-width:680px){.pricing{padding-top:68px;padding-bottom:75px}.price-grid{grid-template-columns:1fr;gap:14px}.price-card{min-height:300px;padding:24px}.price-description{min-height:0}.price-transfer{grid-column:auto}.price-note{align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){.price-card{animation:none}.price-card,.price-card:after,.price-link span{transition:none!important}}
