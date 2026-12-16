@@ -509,3 +509,79 @@ if (contactForm) {
 
 // Website starten
 loadTours();
+
+
+
+// Kundenbewertungen: Originaltexte und Übersetzungen aus dem Backend
+const reviewTranslations = {
+  de: {nav:"Bewertungen",eyebrow:"GÄSTESTIMMEN",title:"Erlebnisse, die <em>in Erinnerung bleiben.</em>",subtitle:"Lies, was unsere Gäste über ihre Zeit in der Sahara berichten.",formTitle:"Teile deine Erfahrung",formIntro:"Deine Bewertung wird vor der Veröffentlichung geprüft.",name:"Dein Name",rating:"Deine Bewertung",comment:"Dein Kommentar",send:"Bewertung senden",empty:"Noch keine freigegebenen Bewertungen.",success:"Vielen Dank! Deine Bewertung wartet auf Freigabe.",error:"Die Bewertung konnte nicht gesendet werden. Bitte versuche es erneut."},
+  en: {nav:"Reviews",eyebrow:"GUEST REVIEWS",title:"Experiences that <em>stay with you.</em>",subtitle:"Read what our guests say about their time in the Sahara.",formTitle:"Share your experience",formIntro:"Your review will be checked before publication.",name:"Your name",rating:"Your rating",comment:"Your comment",send:"Submit review",empty:"There are no approved reviews yet.",success:"Thank you! Your review is awaiting approval.",error:"Your review could not be submitted. Please try again."},
+  fr: {nav:"Avis",eyebrow:"AVIS DES VOYAGEURS",title:"Des expériences <em>inoubliables.</em>",subtitle:"Découvrez les témoignages de nos voyageurs dans le Sahara.",formTitle:"Partagez votre expérience",formIntro:"Votre avis sera vérifié avant publication.",name:"Votre nom",rating:"Votre note",comment:"Votre commentaire",send:"Envoyer l’avis",empty:"Aucun avis approuvé pour le moment.",success:"Merci ! Votre avis attend sa validation.",error:"L’envoi de votre avis a échoué. Veuillez réessayer."},
+  es: {nav:"Opiniones",eyebrow:"OPINIONES DE VIAJEROS",title:"Experiencias que <em>permanecen.</em>",subtitle:"Lee lo que nuestros viajeros cuentan sobre su estancia en el Sáhara.",formTitle:"Comparte tu experiencia",formIntro:"Tu opinión será revisada antes de publicarse.",name:"Tu nombre",rating:"Tu valoración",comment:"Tu comentario",send:"Enviar opinión",empty:"Todavía no hay opiniones aprobadas.",success:"¡Gracias! Tu opinión está pendiente de aprobación.",error:"No se pudo enviar tu opinión. Inténtalo de nuevo."},
+  ar: {nav:"التقييمات",eyebrow:"آراء الضيوف",title:"تجارب <em>تبقى في الذاكرة.</em>",subtitle:"اقرأ ما يقوله ضيوفنا عن رحلتهم في الصحراء الكبرى.",formTitle:"شارك تجربتك",formIntro:"ستتم مراجعة تقييمك قبل نشره.",name:"اسمك",rating:"تقييمك",comment:"تعليقك",send:"إرسال التقييم",empty:"لا توجد تقييمات منشورة بعد.",success:"شكراً لك! تقييمك بانتظار الموافقة.",error:"تعذر إرسال تقييمك. يرجى المحاولة مرة أخرى."}
+};
+function updateReviewLabels() {
+  const lang = languageSelect?.value || "de";
+  const texts = reviewTranslations[lang] || reviewTranslations.de;
+  document.querySelectorAll("[data-review-i18n]").forEach(el => {
+    const key = el.dataset.reviewI18n;
+    if (texts[key]) el.innerHTML = texts[key];
+  });
+  const section = document.getElementById("reviews");
+  if (section) { section.dir = lang === "ar" ? "rtl" : "ltr"; section.lang = lang; }
+}
+async function loadReviews() {
+  const list = document.getElementById("reviewsList");
+  if (!list) return;
+  const lang = languageSelect?.value || "de";
+  const texts = reviewTranslations[lang] || reviewTranslations.de;
+  try {
+    const response = await fetch(`${API_URL}/api/bewertungen?sprache=${lang}`);
+    if (!response.ok) throw new Error("Reviews unavailable");
+    const reviews = await response.json();
+    list.replaceChildren();
+    if (!reviews.length) {
+      const empty = document.createElement("p"); empty.className = "reviews-empty";
+      empty.textContent = texts.empty; list.appendChild(empty); return;
+    }
+    reviews.forEach(review => {
+      const card = document.createElement("article"); card.className = "review-card";
+      const stars = document.createElement("div"); stars.className = "review-stars";
+      stars.textContent = "★".repeat(review.rating) + "☆".repeat(5-review.rating);
+      stars.setAttribute("aria-label", `${review.rating} / 5`);
+      const comment = document.createElement("p"); comment.className = "review-text"; comment.textContent = review.comment;
+      const author = document.createElement("strong"); author.textContent = review.name;
+      card.append(stars, comment, author); list.appendChild(card);
+    });
+  } catch (error) {
+    console.warn("Bewertungen konnten nicht geladen werden:", error);
+    list.replaceChildren();
+  }
+}
+const reviewForm = document.getElementById("reviewForm");
+if (reviewForm) {
+  reviewForm.addEventListener("submit", async event => {
+    event.preventDefault();
+    const data = new FormData(reviewForm);
+    const button = reviewForm.querySelector('button[type="submit"]');
+    const message = document.getElementById("reviewMessage");
+    const lang = languageSelect?.value || "de";
+    const texts = reviewTranslations[lang] || reviewTranslations.de;
+    button.disabled = true;
+    try {
+      const response = await fetch(`${API_URL}/api/bewertungen`, {
+        method:"POST", headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({name:String(data.get("name")||"").trim(),rating:Number(data.get("rating")),comment:String(data.get("comment")||"").trim(),language:lang})
+      });
+      const result = await response.json();
+      if (!response.ok || !result.success) throw new Error(result.detail || "Request failed");
+      message.textContent = texts.success; message.className = "review-message success";
+      reviewForm.reset();
+    } catch (error) {
+      message.textContent = texts.error; message.className = "review-message error";
+    } finally { button.disabled = false; }
+  });
+}
+languageSelect?.addEventListener("change", () => { updateReviewLabels(); loadReviews(); });
+updateReviewLabels();
+loadReviews();
