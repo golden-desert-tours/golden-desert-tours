@@ -531,7 +531,8 @@ background-image:url("../images/sonnenuntergangmitKamelreiter.jpg")
 }
 
 .gallery-three{
-background-image:url("../images/nachtstanzenumdasfeuer.jpg")
+background-image:url("../images/nachtstanzenumdasfeuer.jpg");
+background-position:center 75%;
 }
 
 .contact{
