@@ -342,6 +342,12 @@ function setLanguage(language) {
 if (languageSelect) {
   languageSelect.addEventListener("change", event => {
     setLanguage(event.target.value);
+
+    // Sprachmenü nach der Auswahl auch auf dem Handy schließen
+    const mobileNav = document.getElementById("mainNav");
+    const mobileMenuToggle = document.getElementById("menuToggle");
+    if (mobileNav) mobileNav.classList.remove("open");
+    if (mobileMenuToggle) mobileMenuToggle.setAttribute("aria-expanded", "false");
   });
 
   ["es", "ar"].forEach(code => {
