@@ -337,11 +337,15 @@ Kleine und große Momente, die Marokko unvergesslich machen.
 <p data-i18n="gallerySub">Ein kleiner Vorgeschmack auf das, was dich erwartet.</p>
 </div>
 
-<div class="gallery-grid">
-<div class="gallery-tile gallery-one"><span>THE SAHARA</span></div>
-<div class="gallery-tile gallery-two"><span>GOLDEN LIGHT</span></div>
-<div class="gallery-tile gallery-three"><span>DESERT NIGHTS</span></div>
-</div>
+<div class="gallery-grid" id="galleryGrid" aria-label="Fotogalerie"></div>
+
+<dialog class="gallery-lightbox" id="galleryLightbox" aria-label="Fotogalerie">
+  <button class="gallery-close" id="galleryClose" type="button" aria-label="Schließen">×</button>
+  <button class="gallery-nav gallery-prev" id="galleryPrev" type="button" aria-label="Vorheriges Bild">‹</button>
+  <img id="galleryLightboxImage" src="" alt="Großansicht eines Fotos aus der Sahara">
+  <button class="gallery-nav gallery-next" id="galleryNext" type="button" aria-label="Nächstes Bild">›</button>
+  <div class="gallery-counter" id="galleryCounter"></div>
+</dialog>
 
 </section>
 
