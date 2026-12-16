@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bewertungen verwalten | Golden Desert Tours</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:32px 18px;background:#f8f5ee;color:#17251f;font:15px Arial,sans-serif}
+main{max-width:900px;margin:auto}h1{font-family:Georgia,serif}form,.review{background:white;border:1px solid #ddd5c8;padding:22px;margin:18px 0}
+input{padding:12px;width:min(100%,520px);border:1px solid #bbb}button{padding:11px 16px;border:0;background:#253b30;color:white;cursor:pointer;margin:8px 8px 0 0}button.reject{background:#8c3832}button:disabled{opacity:.5}
+.review p{line-height:1.6;white-space:pre-wrap}.muted{color:#777}.status{margin:12px 0}
+</style></head>
+<body><main>
+<h1>Bewertungen verwalten</h1>
+<p>Neue Bewertungen prüfen und freigeben. Der Zugangsschlüssel wird nur in dieser Browser-Sitzung gespeichert.</p>
+<form id="login"><label>Admin-Schlüssel<br><input id="token" type="password" autocomplete="current-password" required></label><br><button>Anmelden / aktualisieren</button></form>
+<p id="status" class="status" role="status"></p><section id="items"></section>
+</main>
+<script>
+const API="https://casalivr.uber.space/goldendeserttours-api";
+const form=document.getElementById("login"),tokenInput=document.getElementById("token"),statusBox=document.getElementById("status"),items=document.getElementById("items");
+tokenInput.value=sessionStorage.getItem("gdt_review_admin_token")||"";
+function auth(){return {Authorization:"Bearer "+sessionStorage.getItem("gdt_review_admin_token")};}
+async function load(){
+ statusBox.textContent="Lade Bewertungen …";items.replaceChildren();
+ try{
+  const response=await fetch(API+"/api/admin/bewertungen",{headers:auth()});
+  if(!response.ok)throw new Error(response.status===401?"Schlüssel ist falsch.":"Admin-Zugriff nicht verfügbar ("+response.status+").");
+  const entries=await response.json();const pending=entries.filter(x=>x.status==="pending");
+  statusBox.textContent=pending.length+" offene Bewertung(en).";
+  if(!pending.length){statusBox.textContent="Keine offenen Bewertungen.";return;}
+  pending.forEach(entry=>{
+   const card=document.createElement("article");card.className="review";
+   const heading=document.createElement("h3");heading.textContent=entry.name+" · "+"★".repeat(entry.rating)+"☆".repeat(5-entry.rating);
+   const meta=document.createElement("p");meta.className="muted";meta.textContent="Sprache: "+entry.language+" · "+new Date(entry.eingegangen_am).toLocaleString();
+   const body=document.createElement("p");body.textContent=entry.comment;
+   const approve=document.createElement("button");approve.textContent="Freigeben";
+   const reject=document.createElement("button");reject.textContent="Ablehnen";reject.className="reject";
+   approve.onclick=()=>moderate(entry.id,"freigeben",card);reject.onclick=()=>moderate(entry.id,"ablehnen",card);
+   card.append(heading,meta,body,approve,reject);items.appendChild(card);
+  });
+ }catch(error){statusBox.textContent=error.message;}
+}
+async function moderate(id,action,card){
+ try{
+  const response=await fetch(API+"/api/admin/bewertungen/"+encodeURIComponent(id)+"/"+action,{method:"POST",headers:auth()});
+  const result=await response.json();if(!response.ok)throw new Error(result.detail||"Aktion fehlgeschlagen.");
+  card.remove();statusBox.textContent=action==="freigeben"?"Bewertung freigegeben und Übersetzungen erstellt.":"Bewertung abgelehnt.";
+ }catch(error){statusBox.textContent=error.message;}
+}
+form.addEventListener("submit",event=>{event.preventDefault();sessionStorage.setItem("gdt_review_admin_token",tokenInput.value.trim());load();});
+if(tokenInput.value)load();
+</script></body></html>
