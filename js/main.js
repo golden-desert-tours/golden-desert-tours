@@ -380,6 +380,49 @@ if (menuToggle && mainNav) {
   });
 }
 
+// Aktiven Navigationspunkt passend zum sichtbaren Seitenbereich markieren
+(() => {
+  const links = Array.from(document.querySelectorAll('#mainNav a[href^="#"]'))
+    .filter(link => link.getAttribute("href").length > 1);
+  const sections = links
+    .map(link => document.querySelector(link.getAttribute("href")))
+    .filter(Boolean);
+
+  function setActive(id) {
+    links.forEach(link => {
+      const active = link.getAttribute("href") === "#" + id;
+      link.classList.toggle("active", active);
+      if (active) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+  }
+
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(entries => {
+      const visible = entries
+        .filter(entry => entry.isIntersecting)
+        .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+      if (visible.length) setActive(visible[0].target.id);
+    }, {
+      rootMargin: "-25% 0px -60% 0px",
+      threshold: [0, 0.1, 0.25, 0.5, 0.75]
+    });
+    sections.forEach(section => observer.observe(section));
+  }
+
+  links.forEach(link => {
+    link.addEventListener("click", () => {
+      const id = link.getAttribute("href").slice(1);
+      setActive(id);
+    });
+  });
+
+  const initialId = window.location.hash.slice(1);
+  if (initialId && sections.some(section => section.id === initialId)) {
+    setActive(initialId);
+  }
+})();
+
 // Jahreszahl im Footer
 const yearElement = document.getElementById("year");
 
