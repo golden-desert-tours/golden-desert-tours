@@ -380,7 +380,7 @@ if (menuToggle && mainNav) {
   });
 }
 
-// Aktiven Navigationspunkt passend zum sichtbaren Seitenbereich markieren
+// Aktiven Navigationspunkt erst nach dem Scrollen aktualisieren
 (() => {
   const links = Array.from(document.querySelectorAll('#mainNav a[href^="#"]'))
     .filter(link => link.getAttribute("href").length > 1);
@@ -397,18 +397,20 @@ if (menuToggle && mainNav) {
     });
   }
 
-  if ("IntersectionObserver" in window) {
-    const observer = new IntersectionObserver(entries => {
-      const visible = entries
-        .filter(entry => entry.isIntersecting)
-        .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-      if (visible.length) setActive(visible[0].target.id);
-    }, {
-      rootMargin: "-25% 0px -60% 0px",
-      threshold: [0, 0.1, 0.25, 0.5, 0.75]
+  function updateFromScroll() {
+    const marker = window.innerHeight * 0.35;
+    let current = sections[0];
+    sections.forEach(section => {
+      if (section.getBoundingClientRect().top <= marker) current = section;
     });
-    sections.forEach(section => observer.observe(section));
+    if (current) setActive(current.id);
   }
+
+  let scrollTimer;
+  window.addEventListener("scroll", () => {
+    window.clearTimeout(scrollTimer);
+    scrollTimer = window.setTimeout(updateFromScroll, 180);
+  }, { passive: true });
 
   links.forEach(link => {
     link.addEventListener("click", () => {
@@ -420,6 +422,8 @@ if (menuToggle && mainNav) {
   const initialId = window.location.hash.slice(1);
   if (initialId && sections.some(section => section.id === initialId)) {
     setActive(initialId);
+  } else {
+    updateFromScroll();
   }
 })();
 
