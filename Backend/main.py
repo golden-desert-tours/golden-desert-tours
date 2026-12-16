@@ -41,7 +41,7 @@ app.add_middleware(
         "https://goldendesertg.github.io",
     ],
     allow_credentials=False,
-    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_methods=["GET", "POST", "DELETE", "OPTIONS"],
     allow_headers=["Content-Type", "Authorization"],
 )
 
@@ -541,6 +541,26 @@ def admin_bewertungen(authorization: Optional[str] = Header(default=None)):
     eintraege = _bewertungen_laden()
     eintraege.sort(key=lambda x: x.get("eingegangen_am", ""), reverse=True)
     return eintraege
+
+
+@app.delete("/api/admin/bewertungen/{bewertung_id}")
+def admin_bewertung_loeschen(
+    bewertung_id: str,
+    authorization: Optional[str] = Header(default=None)
+):
+    _admin_pruefen(authorization)
+    eintraege = _bewertungen_laden()
+    neue_eintraege = [
+        eintrag for eintrag in eintraege
+        if eintrag.get("id") != bewertung_id
+    ]
+    if len(neue_eintraege) == len(eintraege):
+        raise HTTPException(status_code=404, detail="Bewertung nicht gefunden.")
+    try:
+        _bewertungen_speichern(neue_eintraege)
+    except OSError:
+        raise HTTPException(status_code=500, detail="Bewertung konnte nicht gelöscht werden.")
+    return {"success": True, "message": "Bewertung endgültig gelöscht."}
 
 
 @app.post("/api/admin/bewertungen/{bewertung_id}/{aktion}")
