@@ -48,7 +48,7 @@ es:{eyebrow:"ACTIVIDADES EN MERZOUGA",title:"Descubre el Sáhara <em>a tu manera
 ar:{eyebrow:"الأنشطة في مرزوكة",title:"اكتشف الصحراء <em>بالطريقة التي تحبها.</em>",intro:"من ركوب الخيل والدراجات الرباعية إلى عربات الباغي وجولات الجيب: اختر مغامرتك في مرزوكة.",label:"أنشطتنا",heading:"اختر <em>مغامرتك.</em>",sub:"يمكنكم الاستفسار عن كل نشاط بشكل منفصل.",horseTitle:"ركوب الخيل",horseCopy:"اكتشف المناطق المحيطة بمرزوكة في جولة على ظهر الخيل.",quadTitle:"جولات الدراجات الرباعية",quadCopy:"استمتع بقيادة دراجة رباعية عبر المناظر الصحراوية.",buggyTitle:"مغامرات الباغي",buggyCopy:"اكتشف الكثبان بعربة الباغي كنشاط منفصل عن جولة الجيب.",jeepTitle:"جيب 4×4",jeepCopy:"اكتشف الصحراء بسيارة دفع رباعي تتسع لأربعة ضيوف.",ktmTitle:"دراجات KTM النارية",ktmCopy:"تجارب قيادة الدراجات النارية في الصحراء. يرجى الاستفسار مسبقاً عن التوفر.",camelTitle:"ركوب الجمال",camelCopy:"استمتع بالكثبان الذهبية بطريقة تقليدية وهادئة.",ask:"استفسر عن النشاط",note:"توفر دراجات KTM يخضع للتأكيد. يرجى التواصل مع Golden Desert Tours لمعرفة الأسعار والخدمات بالتحديد.",prices:"عرض الإقامة والتنقلات"}
 };
 function apply(lang){const d=T[lang]||T.de;document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";document.querySelectorAll("[data-act]").forEach(el=>{if(d[el.dataset.act])el.innerHTML=d[el.dataset.act]});}
-const s=document.getElementById("languageSelect");if(s){s.addEventListener("change",()=>apply(s.value));apply(s.value||"de");}
+const s=document.getElementById("languageSelect");if(s){s.addEventListener("change",()=>apply(s.value));document.addEventListener("DOMContentLoaded",()=>apply(s.value||"de"));}
 })();
 </script>
 </body></html>
