@@ -1294,8 +1294,12 @@ html[dir="rtl"] .review-form-wrap,html[dir="rtl"] .review-card{text-align:right}
 .activities-hero h1{max-width:760px;margin:25px 0}
 .activities-hero p{max-width:620px;color:#eee;line-height:1.9;font-size:14px}
 .activities-main{padding-top:85px;padding-bottom:100px}
-.activity-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
-.activity-card{background:#fff;border:1px solid var(--line);box-shadow:0 10px 30px rgba(23,37,31,.05);overflow:hidden}
+.activity-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;align-items:stretch}
+.activity-card{background:#fff;border:1px solid var(--line);box-shadow:0 10px 30px rgba(23,37,31,.05);overflow:hidden;display:flex;flex-direction:column}
+.activity-card:nth-child(2),.activity-card:nth-child(4),.activity-card:nth-child(6){background:var(--green);border-color:var(--green);color:#fff}
+.activity-card:nth-child(2) .activity-copy p,.activity-card:nth-child(4) .activity-copy p,.activity-card:nth-child(6) .activity-copy p{color:#d7dfd8}
+.activity-card:nth-child(2) .activity-cta,.activity-card:nth-child(4) .activity-cta,.activity-card:nth-child(6) .activity-cta{color:#fff}
+.activity-card:nth-child(2) .activity-number,.activity-card:nth-child(4) .activity-number,.activity-card:nth-child(6) .activity-number{color:#e0b875}
 .activity-photo{height:270px;background-size:cover;background-position:center}
 .activity-photo-horse{background-image:url("../images/fraureitetaufeinpferdinderwueste.jpg")}
 .activity-photo-quad{background-image:url("../images/autocrossfahrer.jpg")}
@@ -1311,4 +1315,5 @@ html[dir="rtl"] .review-form-wrap,html[dir="rtl"] .review-card{text-align:right}
 .activity-cta span:last-child{color:var(--gold)}
 .activity-note{margin-top:32px;padding:22px 25px;background:var(--sand);font-size:12px;line-height:1.8;color:var(--muted)}
 .activities-back{padding:0 10% 80px}
+@media(max-width:900px){.activity-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}}
 @media(max-width:680px){.activities-hero{padding:78px 7% 70px}.activities-main{padding-top:60px;padding-bottom:70px}.activity-grid{grid-template-columns:1fr;gap:18px}.activity-photo{height:235px}.activity-copy{padding:22px}.activity-copy h2{font-size:24px}.activities-back{padding:0 7% 65px}}
