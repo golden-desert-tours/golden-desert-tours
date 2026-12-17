@@ -368,6 +368,11 @@ background-image:url("../images/Jeep-Transfer.webp");
 background-position:center;
 }
 
+.photo-taxi-transfer{
+background-image:url("../images/Taxi-transfe.png");
+background-position:center;
+}
+
 .photo-tag{
 position:absolute;
 left:18px;
