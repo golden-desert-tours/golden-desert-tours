@@ -363,6 +363,11 @@ background-image:url("../images/A%C3%A9rodrome%20Errachidia-Moulay%20Ali%20Ch%C3
 background-position:center 35%;
 }
 
+.photo-jeep-transfer{
+background-image:url("../images/Jeep-Transfer.webp");
+background-position:center;
+}
+
 .photo-tag{
 position:absolute;
 left:18px;
