@@ -1287,3 +1287,28 @@ html[dir="rtl"] .review-form-wrap,html[dir="rtl"] .review-card{text-align:right}
 @media(max-width:900px){.price-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.price-transfer{grid-column:auto}.price-featured{transform:none}.price-featured:hover{transform:translateY(-8px)}}
 @media(max-width:680px){.pricing{padding-top:68px;padding-bottom:75px}.price-grid{grid-template-columns:1fr;gap:14px}.price-card{min-height:300px;padding:24px}.price-photo{margin:18px -24px 20px;height:165px;flex-basis:165px}.price-description{min-height:0}.price-transfer{grid-column:auto}.price-note{align-items:flex-start}}
 @media(prefers-reduced-motion:reduce){.price-card{animation:none}.price-card,.price-card:after,.price-link span{transition:none!important}}
+
+
+/* AKTIVITÄTEN-SEITE */
+.activities-hero{background:linear-gradient(90deg,rgba(13,25,20,.82),rgba(13,25,20,.35)),url("../images/nurduenen.jpg") center/cover no-repeat;color:#fff;padding:105px 10% 95px}
+.activities-hero h1{max-width:760px;margin:25px 0}
+.activities-hero p{max-width:620px;color:#eee;line-height:1.9;font-size:14px}
+.activities-main{padding-top:85px;padding-bottom:100px}
+.activity-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+.activity-card{background:#fff;border:1px solid var(--line);box-shadow:0 10px 30px rgba(23,37,31,.05);overflow:hidden}
+.activity-photo{height:270px;background-size:cover;background-position:center}
+.activity-photo-horse{background-image:url("../images/fraureitetaufeinpferdinderwueste.jpg")}
+.activity-photo-quad{background-image:url("../images/autocrossfahrer.jpg")}
+.activity-photo-buggy{background-image:url("../images/autofahrerinmitkurzenhosen.jpg")}
+.activity-photo-jeep{background-image:url("../images/eurojepfahrerinderwueste.jpg")}
+.activity-photo-ktm{background-image:url("../images/motorradfahrerinderwueste.jpg")}
+.activity-photo-camel{background-image:url("../images/kamelreiter.jpg")}
+.activity-copy{padding:25px 27px 28px}
+.activity-number{font-size:9px;letter-spacing:2px;color:var(--gold);font-weight:700}
+.activity-copy h2{font-size:27px;margin:12px 0}
+.activity-copy p{font-size:13px;line-height:1.8;color:var(--muted);min-height:48px}
+.activity-cta{display:inline-flex;gap:22px;align-items:center;margin-top:8px;padding:12px 0;border-bottom:1px solid var(--gold);font-size:11px;font-weight:700}
+.activity-cta span:last-child{color:var(--gold)}
+.activity-note{margin-top:32px;padding:22px 25px;background:var(--sand);font-size:12px;line-height:1.8;color:var(--muted)}
+.activities-back{padding:0 10% 80px}
+@media(max-width:680px){.activities-hero{padding:78px 7% 70px}.activities-main{padding-top:60px;padding-bottom:70px}.activity-grid{grid-template-columns:1fr;gap:18px}.activity-photo{height:235px}.activity-copy{padding:22px}.activity-copy h2{font-size:24px}.activities-back{padding:0 7% 65px}}
