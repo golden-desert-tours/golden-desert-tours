@@ -1394,3 +1394,29 @@ html[dir="rtl"] .principle-card{text-align:right}
 @media(max-width:900px){.principles-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:680px){.about-principles{margin-top:5px;padding-top:42px}.principles-grid{grid-template-columns:1fr;gap:12px}.principle-card{min-height:0;padding:22px}.principle-icon{margin-bottom:13px}.principle-card p{font-size:13px}}
 @media(prefers-reduced-motion:reduce){.principle-card{transition:none}}
+
+
+/* Kompakte Prinzipien-Karten: vier nebeneinander */
+.about-principles{margin-top:12px;padding-top:28px}
+.principles-heading{max-width:620px;margin-bottom:18px}
+.principles-heading h2{font-size:clamp(23px,2.4vw,32px);line-height:1.2;margin:9px 0}
+.principles-heading>p{font-size:11px;line-height:1.65;margin:0}
+.principles-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.principle-card{min-height:0;padding:17px 15px 18px;box-shadow:0 5px 16px rgba(23,37,31,.04)}
+.principle-icon{width:34px;height:34px;margin-bottom:10px}
+.principle-icon svg{width:30px;height:30px}
+.principle-number{top:18px;right:15px;font-size:11px}
+.principle-card h3{font-size:15px;line-height:1.25;margin:0 0 7px}
+.principle-card p{font-size:10px;line-height:1.6}
+@media(max-width:900px){.principles-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){
+  .about-principles{margin-top:8px;padding-top:22px}
+  .principles-heading{margin-bottom:14px}
+  .principles-heading h2{font-size:25px}
+  .principles-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .principle-card{padding:14px 12px}
+  .principle-icon{width:29px;height:29px;margin-bottom:8px}
+  .principle-icon svg{width:26px;height:26px}
+  .principle-card h3{font-size:13px}
+  .principle-card p{font-size:10px;line-height:1.5}
+}
