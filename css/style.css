@@ -1345,3 +1345,21 @@ html[dir="rtl"] .review-form-wrap,html[dir="rtl"] .review-card{text-align:right}
 .tour-large .tour-photo.photo-sahara{
   background-position: center -35% !important;
 }
+
+
+/* KUNDENBEWERTUNGEN – LANGE TEXTE AUFKLAPPEN */
+.review-read-more{
+  display:inline-block;
+  margin:2px 0 14px;
+  padding:0;
+  border:0;
+  border-bottom:1px solid var(--gold);
+  background:transparent;
+  color:var(--green);
+  font:inherit;
+  font-size:12px;
+  font-weight:700;
+  cursor:pointer;
+}
+.review-read-more:hover{color:var(--gold)}
+.review-read-more:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
