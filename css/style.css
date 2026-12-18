@@ -1312,7 +1312,7 @@ html[dir="rtl"] .review-form-wrap,html[dir="rtl"] .review-card{text-align:right}
 .activity-card:nth-child(2) .activity-cta,.activity-card:nth-child(4) .activity-cta,.activity-card:nth-child(6) .activity-cta{color:#fff}
 .activity-card:nth-child(2) .activity-number,.activity-card:nth-child(4) .activity-number,.activity-card:nth-child(6) .activity-number{color:#e0b875}
 .activity-photo{height:270px;background-size:cover;background-position:center}
-.activity-photo-horse{background-image:url("../images/fraureitetaufeinpferdinderwueste.jpg");background-position:center 32%}
+.activity-photo-horse{background-image:url("../images/fraureitetaufeinpferdinderwueste.jpg");background-position:center 35%}
 .activity-photo-quad{background-image:url("../images/autocrossfahrer.jpg")}
 .activity-photo-buggy{background-image:url("../images/autofahrerinmitkurzenhosen.jpg")}
 .activity-photo-jeep{background-image:url("../images/eurojepfahrerinderwueste.jpg")}
