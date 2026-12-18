@@ -347,7 +347,8 @@ background-position:center
 .tour-large .tour-photo{height:510px}
 
 .photo-sahara{
-background-image:url("../images/autocrossfahrer.jpg")
+background-image:url("../images/autocrossfahrer.jpg");
+background-position:center 28%
 }
 
 .photo-camel{
