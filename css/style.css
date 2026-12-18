@@ -1333,3 +1333,8 @@ html[dir="rtl"] .review-form-wrap,html[dir="rtl"] .review-card{text-align:right}
 .gallery-tile:nth-child(18) img{
   object-position:center 78%;
 }
+
+/* GALERIE – 11. FOTO: GESICHT BESSER SICHTBAR */
+.gallery-tile:nth-child(11) img{
+  object-position:center 22%;
+}
