@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css?v=20261218-about-principles-compact">
-<script src="js/main.js?v=20261218-contact-reviews" defer></script>
+<script src="js/main.js?v=20261218-about-es-fix" defer></script>
 </head>
 
 <body>
@@ -574,31 +574,6 @@ Deine Anfrage wird direkt an Golden Desert Tours übermittelt.
   </div>
 </div>
 
-<script>
-(function () {
-  const languageSelect = document.getElementById("languageSelect");
-  const aboutSection = document.getElementById("about");
-
-  if (!languageSelect || !aboutSection) return;
-
-  function updateAboutLanguage() {
-    const language = languageSelect.value;
-    const isArabic = language === "ar";
-
-    aboutSection.querySelectorAll("[data-about-de]").forEach(function (element) {
-      const translatedText = element.getAttribute("data-about-" + language);
-      element.textContent = translatedText || element.getAttribute("data-about-de");
-    });
-
-    aboutSection.setAttribute("dir", isArabic ? "rtl" : "ltr");
-    aboutSection.setAttribute("lang", language);
-  }
-
-  languageSelect.addEventListener("change", updateAboutLanguage);
-
-  updateAboutLanguage();
-})();
-</script>
 
 </body>
 </html>
