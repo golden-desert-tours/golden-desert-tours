@@ -1343,5 +1343,5 @@ html[dir="rtl"] .review-form-wrap,html[dir="rtl"] .review-card{text-align:right}
 
 /* ERSTES ABENTEUER-BILD: BILDAUSSCHNITT DEUTLICH NACH OBEN VERSCHIEBEN */
 .tour-large .tour-photo.photo-sahara{
-  background-position: center top !important;
+  background-position: center -35% !important;
 }
