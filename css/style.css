@@ -1304,7 +1304,7 @@ html[dir="rtl"] .review-form-wrap,html[dir="rtl"] .review-card{text-align:right}
 
 
 /* AKTIVITÄTEN-SEITE */
-.activities-hero{background-image:linear-gradient(90deg,rgba(13,25,20,.78),rgba(13,25,20,.30)),url("../images/nurduenen.jpg"),url("../images/kamelreiter.jpg"),url("../images/eurojepfahrerinderwueste.jpg");background-size:cover,55% 100%,45% 50%,45% 50%;background-position:center,left center,right top,right bottom;background-repeat:no-repeat;color:#fff;padding:105px 10% 95px}
+.activities-hero{position:relative;isolation:isolate;overflow:hidden;color:#fff;padding:105px 10% 95px;min-height:440px;display:flex;flex-direction:column;justify-content:center}.activities-hero-collage{position:absolute;inset:0;z-index:-2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(220px,1fr));gap:4px;background:#14251d}.activities-hero-collage img{display:block;width:100%;height:100%;min-width:0;min-height:0;object-fit:cover}.activities-hero:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(13,25,20,.78),rgba(13,25,20,.35))}
 .activities-hero h1{max-width:760px;margin:25px 0}
 .activities-hero p{max-width:620px;color:#eee;line-height:1.9;font-size:14px}
 .activities-main{padding-top:85px;padding-bottom:100px}
@@ -1330,7 +1330,7 @@ html[dir="rtl"] .review-form-wrap,html[dir="rtl"] .review-card{text-align:right}
 .activity-note{margin-top:32px;padding:22px 25px;background:var(--sand);font-size:12px;line-height:1.8;color:var(--muted)}
 .activities-back{padding:0 10% 80px}
 @media(max-width:900px){.activity-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}}
-@media(max-width:680px){.activities-hero{padding:78px 7% 70px}.activities-main{padding-top:60px;padding-bottom:70px}.activity-grid{grid-template-columns:1fr;gap:18px}.activity-photo{height:235px}.activity-copy{padding:22px}.activity-copy h2{font-size:24px}.activities-back{padding:0 7% 65px}}
+@media(max-width:680px){.activities-hero{min-height:400px;padding:78px 7% 70px}.activities-hero-collage{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(3,minmax(135px,1fr))}.activities-main{padding-top:60px;padding-bottom:70px}.activity-grid{grid-template-columns:1fr;gap:18px}.activity-photo{height:235px}.activity-copy{padding:22px}.activity-copy h2{font-size:24px}.activities-back{padding:0 7% 65px}}
 
 
 /* GALERIE – 18. FOTO: FEUER BESSER SICHTBAR */
