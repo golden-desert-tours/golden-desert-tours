@@ -629,7 +629,7 @@ async function loadReviews() {
       comment.textContent = hasMore ? sentences.slice(0, 2).join(" ").trim() : fullComment;
 
       const author = document.createElement("strong"); author.textContent = review.name;
-      card.append(stars, comment);
+      card.append(stars, comment, author);
 
       if (hasMore) {
         const toggle = document.createElement("button");
@@ -646,7 +646,6 @@ async function loadReviews() {
         card.appendChild(toggle);
       }
 
-      card.appendChild(author);
       list.appendChild(card);
     });
   } catch (error) {
