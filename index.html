@@ -10,8 +10,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261218-about-principles-compact">
-<script src="js/main.js?v=20261218-about-en-fr-fix" defer></script>
+<link rel="stylesheet" href="css/style.css?v=20261218-travel-request">
+<script src="js/main.js?v=20261218-travel-request" defer></script>
 </head>
 
 <body>
@@ -463,74 +463,97 @@ Kleine und große Momente, die Marokko unvergesslich machen.
 </section>
 
 <section class="contact" id="contact">
-
-<div class="contact-inner">
-
-<div class="intro-label">
-<span>05 /</span>
-<span data-i18n="contactLabel">DEIN NÄCHSTES ABENTEUER</span>
-</div>
-
-<h2 data-i18n="contactTitle">Bereit für<br><em>Marokko?</em></h2>
-
-<p data-i18n="contactCopy">
-Erzähl uns von deinen Plänen. Sende uns eine Anfrage und lass uns gemeinsam deine Reiseidee besprechen.
-</p>
-
-<form id="contactForm" class="contact-form">
-
-<div class="form-row">
-
-<label>
-<span data-i18n="formName">Dein Name</span>
-<input name="name" required autocomplete="name" placeholder="Name">
-</label>
-
-<label>
-<span data-i18n="formEmail">Deine E-Mail</span>
-<input name="email" type="email" required autocomplete="email" placeholder="name@example.com">
-</label>
-
-</div>
-
-<div class="form-row">
-
-<label>
-<span data-i18n="formInterest">Wofür interessierst du dich?</span>
-
-<select name="interest" required>
-<option value="" data-i18n="formChoose">Bitte auswählen</option>
-<option value="Sahara 4x4 Tour" data-i18n="interest1">Sahara 4×4 Tour</option>
-<option value="Camel ride" data-i18n="interest2">Kamelritt</option>
-<option value="Desert camp" data-i18n="interest3">Wüstencamp</option>
-<option value="Airport transfer" data-i18n="interest4">Flughafentransfer</option>
-<option value="Other" data-i18n="formOther">Sonstiges</option>
-</select>
-</label>
-
-<label>
-<span data-i18n="formDate">Reisedatum (optional)</span>
-<input name="date" type="date">
-</label>
-
-</div>
-
-<label>
-<span data-i18n="formMessage">Deine Nachricht</span>
-<textarea name="message" rows="4" required placeholder="..."></textarea>
-</label>
-
-<button class="btn btn-gold submit-btn" type="submit">
-<span data-i18n="formSend">Anfrage vorbereiten</span><b>↗</b>
-</button>
-
-<p class="form-hint" id="formHint" data-i18n="formHint">
-Deine Anfrage wird direkt an Golden Desert Tours übermittelt.
-</p>
-
-</form>
-</div>
+  <div class="contact-inner">
+    <div class="intro-label"><span>05 /</span><span data-i18n="contactLabel">DEIN NÄCHSTES ABENTEUER</span></div>
+    <h2 data-i18n="contactTitle">Bereit für<br><em>Marokko?</em></h2>
+    <p data-i18n="contactCopy">Erzähl uns von deinen Plänen. Starte deine persönliche Reiseanfrage – kostenlos und unverbindlich.</p>
+    <button class="btn btn-gold" type="button" id="openTravelRequest">
+      <span data-i18n="travelOpen">Reiseanfrage starten</span><b>↗</b>
+    </button>
+  </div>
 </section>
+
+<div class="travel-modal" id="travelRequestModal" hidden>
+  <div class="travel-modal-backdrop" data-close-travel></div>
+  <section class="travel-dialog" role="dialog" aria-modal="true" aria-labelledby="travelModalTitle">
+    <button class="travel-close" type="button" id="closeTravelRequest" aria-label="Schließen">×</button>
+    <div class="travel-modal-heading">
+      <div class="intro-label"><span>GOLDEN DESERT TOURS</span><span data-i18n="travelEyebrow">DEINE PERSÖNLICHE REISEANFRAGE</span></div>
+      <h2 id="travelModalTitle" data-i18n="travelTitle">Plane deine <em>Reise.</em></h2>
+      <p data-i18n="travelIntro">Nur dein Name und deine E-Mail-Adresse sind erforderlich. Je mehr du uns erzählst, desto besser wird unser erster Vorschlag.</p>
+    </div>
+
+    <form id="travelRequestForm" class="travel-form">
+      <fieldset class="travel-fieldset">
+        <legend><span class="travel-step">1</span><span data-i18n="travelStepOne">Deine Reise</span></legend>
+        <div class="travel-grid">
+          <label><span data-i18n="travelArrival">Ankunftsdatum</span><input type="date" name="arrival"></label>
+          <label><span data-i18n="travelDeparture">Abreisedatum</span><input type="date" name="departure"></label>
+        </div>
+        <label class="travel-check travel-flexible"><input type="checkbox" name="flexible"><span data-i18n="travelFlexible">Meine Termine sind flexibel</span></label>
+        <div class="travel-grid travel-grid-three">
+          <label><span data-i18n="travelAdults">Erwachsene</span><input type="number" name="adults" min="1" max="30" value="2"></label>
+          <label><span data-i18n="travelChildren">Kinder</span><input type="number" name="children" min="0" max="30" value="0"></label>
+          <label><span data-i18n="travelStartCity">Startstadt</span>
+            <select name="startCity"><option value="">Auswählen...</option><option>Errachidia</option><option>Merzouga</option><option>Fes</option><option>Marrakesch</option><option>Casablanca</option><option>Ouarzazate</option><option>Andere</option></select>
+          </label>
+          <label><span data-i18n="travelEndCity">Zielstadt</span>
+            <select name="endCity"><option value="">Auswählen...</option><option>Merzouga</option><option>Errachidia</option><option>Fes</option><option>Marrakesch</option><option>Casablanca</option><option>Ouarzazate</option><option>Andere</option></select>
+          </label>
+        </div>
+        <div class="travel-option-group">
+          <span class="travel-label" data-i18n="travelStyle">Reisestil</span>
+          <div class="travel-options">
+            <label class="travel-choice"><input type="radio" name="style" value="Privat" checked><span><b data-i18n="travelPrivate">Privat</b><small data-i18n="travelPrivateSub">Nur deine Gruppe</small></span></label>
+            <label class="travel-choice"><input type="radio" name="style" value="Geteilt"><span><b data-i18n="travelShared">Geteilt</b><small data-i18n="travelSharedSub">Kleine Gruppe</small></span></label>
+            <label class="travel-choice"><input type="radio" name="style" value="Nicht sicher"><span><b data-i18n="travelUnsure">Nicht sicher</b></span></label>
+          </div>
+        </div>
+        <div class="travel-option-group">
+          <span class="travel-label" data-i18n="travelAccommodation">Unterkunft</span>
+          <div class="travel-options">
+            <label class="travel-choice"><input type="radio" name="accommodation" value="Standard" checked><span data-i18n="travelStandard">Standard</span></label>
+            <label class="travel-choice"><input type="radio" name="accommodation" value="Komfort"><span data-i18n="travelComfort">Komfort</span></label>
+            <label class="travel-choice"><input type="radio" name="accommodation" value="Luxus"><span data-i18n="travelLuxury">Luxus</span></label>
+          </div>
+        </div>
+        <div class="travel-option-group">
+          <span class="travel-label" data-i18n="travelInterests">Interessen (wähle alle passenden aus)</span>
+          <div class="travel-interest-grid">
+            <label class="travel-check"><input type="checkbox" name="interests" value="Sahara & Kamelwanderung"><span data-i18n="interestSahara">Sahara & Kamelwanderung</span></label>
+            <label class="travel-check"><input type="checkbox" name="interests" value="Luxus-Wüstencamp"><span data-i18n="interestLuxuryCamp">Luxus-Wüstencamp</span></label>
+            <label class="travel-check"><input type="checkbox" name="interests" value="Kasbahs & Berge"><span data-i18n="interestKasbahs">Kasbahs & Berge</span></label>
+            <label class="travel-check"><input type="checkbox" name="interests" value="Kaiserliche Städte"><span data-i18n="interestCities">Kaiserliche Städte</span></label>
+            <label class="travel-check"><input type="checkbox" name="interests" value="Essen & Kultur"><span data-i18n="interestFood">Essen & Kultur</span></label>
+            <label class="travel-check"><input type="checkbox" name="interests" value="Fotografie"><span data-i18n="interestPhotography">Fotografie</span></label>
+            <label class="travel-check"><input type="checkbox" name="interests" value="Wandern"><span data-i18n="interestHiking">Wandern</span></label>
+            <label class="travel-check"><input type="checkbox" name="interests" value="Familienfreundlich"><span data-i18n="interestFamily">Familienfreundlich</span></label>
+          </div>
+        </div>
+        <label class="travel-notes"><span data-i18n="travelNotes">Sonst noch etwas? (optional)</span><textarea name="notes" rows="3" data-i18n-placeholder="travelNotesPlaceholder" placeholder="Besondere Anlässe, Ernährungsbedürfnisse, Orte, die du gerne sehen würdest, Flugzeiten..."></textarea></label>
+      </fieldset>
+
+      <fieldset class="travel-fieldset">
+        <legend><span class="travel-step">2</span><span data-i18n="travelStepTwo">Deine Daten</span></legend>
+        <div class="travel-grid">
+          <label><span data-i18n="travelFullName">Vollständiger Name *</span><input type="text" name="name" required autocomplete="name" maxlength="100"></label>
+          <label><span data-i18n="travelEmail">E-Mail *</span><input type="email" name="email" required autocomplete="email" maxlength="254"></label>
+          <label><span data-i18n="travelPhone">Telefon / WhatsApp (optional)</span><input type="tel" name="phone" autocomplete="tel" placeholder="+212 ..."></label>
+        </div>
+        <div class="travel-option-group">
+          <span class="travel-label" data-i18n="travelReply">Bevorzugte Art zu antworten</span>
+          <div class="travel-options">
+            <label class="travel-choice"><input type="radio" name="reply" value="E-Mail" checked><span data-i18n="travelReplyEmail">E-Mail</span></label>
+            <label class="travel-choice"><input type="radio" name="reply" value="WhatsApp"><span data-i18n="travelReplyWhatsApp">WhatsApp</span></label>
+          </div>
+        </div>
+      </fieldset>
+      <button class="btn btn-gold travel-submit" type="submit"><span data-i18n="travelSubmit">Meine Reiseanfrage senden</span><b>↗</b></button>
+      <p class="travel-privacy" data-i18n="travelPrivacy">Kostenlos und ohne Verpflichtung. Wir teilen deine Daten niemals.</p>
+      <p class="travel-feedback" id="travelFormFeedback" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+</div>
 
 </main>
 
