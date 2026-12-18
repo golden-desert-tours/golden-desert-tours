@@ -1327,3 +1327,9 @@ html[dir="rtl"] .review-form-wrap,html[dir="rtl"] .review-card{text-align:right}
 .activities-back{padding:0 10% 80px}
 @media(max-width:900px){.activity-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}}
 @media(max-width:680px){.activities-hero{padding:78px 7% 70px}.activities-main{padding-top:60px;padding-bottom:70px}.activity-grid{grid-template-columns:1fr;gap:18px}.activity-photo{height:235px}.activity-copy{padding:22px}.activity-copy h2{font-size:24px}.activities-back{padding:0 7% 65px}}
+
+
+/* GALERIE – 18. FOTO: FEUER BESSER SICHTBAR */
+.gallery-tile:nth-child(18) img{
+  object-position:center 78%;
+}
