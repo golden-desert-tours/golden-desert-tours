@@ -375,6 +375,17 @@ function setLanguage(language) {
     }
   });
 
+  // Abschnitt „Über uns“ in derselben Sprachumschaltung aktualisieren
+  document.querySelectorAll("#about [data-about-de]").forEach(element => {
+    const translatedText = element.getAttribute("data-about-" + lang);
+    element.textContent = translatedText || element.getAttribute("data-about-de");
+  });
+  const aboutSection = document.getElementById("about");
+  if (aboutSection) {
+    aboutSection.setAttribute("dir", lang === "ar" ? "rtl" : "ltr");
+    aboutSection.setAttribute("lang", lang);
+  }
+
   const name = document.querySelector('[name="name"]');
   const email = document.querySelector('[name="email"]');
   const message = document.querySelector('[name="message"]');
