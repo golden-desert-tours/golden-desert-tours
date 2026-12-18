@@ -620,6 +620,8 @@ max-width:850px;
 margin:auto
 }
 
+.contact .intro-label#contact-start{scroll-margin-top:100px}
+
 .contact h2{
 font-size:clamp(46px,6vw,72px);
 margin:22px 0
