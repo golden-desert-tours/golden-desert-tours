@@ -677,9 +677,12 @@ if (reviewForm) {
     } finally { button.disabled = false; }
   });
 }
-languageSelect?.addEventListener("change", () => { updateReviewLabels(); loadReviews(); });
+languageSelect?.addEventListener("change", () => {
+  updateReviewLabels();
+  loadReviews().then(() => window.dispatchEvent(new Event("reviews-layout-updated")));
+});
 updateReviewLabels();
-loadReviews();
+loadReviews().then(() => window.dispatchEvent(new Event("reviews-layout-updated")));
 
 
 // Sanfte Einblendung der Preiskarten beim Scrollen
@@ -773,6 +776,10 @@ if ("IntersectionObserver" in window) {
       });
     });
   }
+
+  // Die Bewertungen werden asynchron geladen und verändern die Höhe des
+  // Abschnitts oberhalb von Kontakt. Danach den Kontaktpunkt erneut ausrichten.
+  window.addEventListener("reviews-layout-updated", showContactTarget);
 
   if (document.readyState === "complete") {
     showContactTarget();
