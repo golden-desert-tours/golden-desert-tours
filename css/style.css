@@ -1368,3 +1368,7 @@ html[dir="rtl"] .review-form-wrap,html[dir="rtl"] .review-card{text-align:right}
 }
 .review-read-more:hover{color:var(--gold)}
 .review-read-more:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+
+
+/* Beim Sprung zum Kontaktbereich genug Scrollraum lassen, damit der Kontakt oben erscheint. */
+#contact:target{margin-bottom:100vh;}
