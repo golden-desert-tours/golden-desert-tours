@@ -530,7 +530,7 @@ Kleine und große Momente, die Marokko unvergesslich machen.
             <label class="travel-check"><input type="checkbox" name="interests" value="Familienfreundlich"><span data-i18n="interestFamily">Familienfreundlich</span></label>
           </div>
         </div>
-        <label class="travel-notes"><span data-i18n="travelNotes">Sonst noch etwas? (optional)</span><textarea name="notes" rows="3" data-i18n-placeholder="travelNotesPlaceholder" placeholder="Besondere Anlässe, Ernährungsbedürfnisse, Orte, die du gerne sehen würdest, Flugzeiten..."></textarea></label>
+        <label class="travel-notes"><span data-i18n="travelNotes">Sonst noch etwas? (optional)</span><textarea name="notes" rows="3" maxlength="3000" data-i18n-placeholder="travelNotesPlaceholder" placeholder="Besondere Anlässe, Ernährungsbedürfnisse, Orte, die du gerne sehen würdest, Flugzeiten..."></textarea></label>
       </fieldset>
 
       <fieldset class="travel-fieldset">
@@ -538,7 +538,7 @@ Kleine und große Momente, die Marokko unvergesslich machen.
         <div class="travel-grid">
           <label><span data-i18n="travelFullName">Vollständiger Name *</span><input type="text" name="name" required autocomplete="name" maxlength="100"></label>
           <label><span data-i18n="travelEmail">E-Mail *</span><input type="email" name="email" required autocomplete="email" maxlength="254"></label>
-          <label><span data-i18n="travelPhone">Telefon / WhatsApp (optional)</span><input type="tel" name="phone" autocomplete="tel" placeholder="+212 ..."></label>
+          <label><span data-i18n="travelPhone">Telefon / WhatsApp (optional)</span><input type="tel" name="phone" autocomplete="tel" maxlength="40" placeholder="+212 ..."></label>
         </div>
         <div class="travel-option-group">
           <span class="travel-label" data-i18n="travelReply">Bevorzugte Art zu antworten</span>
