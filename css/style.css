@@ -1420,3 +1420,47 @@ html[dir="rtl"] .principle-card{text-align:right}
   .principle-card h3{font-size:13px}
   .principle-card p{font-size:10px;line-height:1.5}
 }
+
+
+/* Ausführliches Reiseanfrage-Formular */
+.travel-modal[hidden]{display:none!important}
+.travel-modal{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;padding:24px}
+.travel-modal-backdrop{position:absolute;inset:0;background:rgba(8,18,14,.78);backdrop-filter:blur(5px)}
+.travel-dialog{position:relative;z-index:1;width:min(920px,100%);max-height:min(92vh,1000px);overflow:auto;background:#f8f5ed;color:#17251f;padding:clamp(24px,4vw,48px);box-shadow:0 24px 80px #0005}
+.travel-close{position:sticky;top:0;float:right;margin:-10px -8px 0 12px;border:0;background:#e9e2d5;color:#17251f;width:38px;height:38px;border-radius:50%;font-size:27px;line-height:1;cursor:pointer}
+.travel-modal-heading{max-width:700px;padding-right:28px}
+.travel-modal-heading .intro-label{display:flex;flex-wrap:wrap;gap:12px;color:#987b4d;font-size:10px;letter-spacing:.13em;font-weight:700}
+.travel-modal-heading h2{font:600 clamp(32px,5vw,48px) var(--serif);margin:14px 0 10px}
+.travel-modal-heading p{color:#667168;font-size:13px;line-height:1.7;max-width:620px;margin-bottom:26px}
+.travel-fieldset{border:0;border-top:1px solid #d9d1c4;padding:22px 0 8px;margin:0}
+.travel-fieldset legend{padding:0 12px 0 0;font:600 22px var(--serif);display:flex;align-items:center;gap:12px}
+.travel-step{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#174b3b;color:white;font:600 13px var(--sans)}
+.travel-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px;margin:12px 0 18px}
+.travel-grid-three{grid-template-columns:repeat(4,minmax(0,1fr))}
+.travel-form label>span,.travel-label{display:block;color:#315b49;font-size:11px;font-weight:700;margin-bottom:7px}
+.travel-form input:not([type=checkbox]):not([type=radio]),.travel-form select,.travel-form textarea{width:100%;min-width:0;border:1px solid #d6cec0;background:#fff;color:#17251f;padding:11px 12px;border-radius:3px;font:13px var(--sans);outline:none}
+.travel-form input:focus,.travel-form select:focus,.travel-form textarea:focus{border-color:#b58a4d;box-shadow:0 0 0 2px #b58a4d22}
+.travel-form input[type=number]{appearance:textfield}
+.travel-check{display:flex;align-items:center;gap:9px;margin:8px 0 14px;cursor:pointer}
+.travel-check input,.travel-choice input{accent-color:#174b3b;width:16px;height:16px;flex:0 0 auto}
+.travel-check>span{margin:0!important;color:#37463d!important;font-size:12px!important;font-weight:500!important}
+.travel-option-group{margin:18px 0}
+.travel-options{display:flex;flex-wrap:wrap;gap:10px}
+.travel-choice{display:flex;align-items:center;gap:9px;border:1px solid #d6cec0;background:#fff;padding:10px 13px;min-height:44px;cursor:pointer}
+.travel-choice>span{display:block;margin:0!important;color:#26382e!important;font-size:12px!important;font-weight:600!important}
+.travel-choice small{display:block;color:#778077;font-size:10px;font-weight:400;margin-top:3px}
+.travel-interest-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 16px}
+.travel-notes{display:block;margin:18px 0}
+.travel-notes textarea{resize:vertical;min-height:82px}
+.travel-submit{margin-top:12px}
+.travel-privacy,.travel-feedback{font-size:11px;color:#69756b;line-height:1.6;margin:12px 0 0}
+.travel-feedback:empty{display:none}
+body.travel-modal-open{overflow:hidden}
+@media(max-width:680px){
+ .travel-modal{padding:0;align-items:stretch}
+ .travel-dialog{width:100%;max-height:100dvh;padding:22px 18px 30px}
+ .travel-grid,.travel-grid-three{grid-template-columns:1fr 1fr;gap:12px}
+ .travel-interest-grid{grid-template-columns:1fr}
+ .travel-modal-heading h2{font-size:34px}
+}
+@media(max-width:420px){.travel-grid,.travel-grid-three{grid-template-columns:1fr}}
