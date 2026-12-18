@@ -1239,7 +1239,7 @@ html{scroll-behavior:auto}
 .review-card{background:#fff;border:1px solid var(--line);padding:26px;box-shadow:0 8px 24px rgba(23,37,31,.04)}
 .review-stars{color:var(--gold);letter-spacing:3px;font-size:19px;margin-bottom:18px}
 .review-text{font:italic 16px/1.8 var(--serif);color:var(--green);min-height:80px;white-space:pre-wrap;overflow-wrap:anywhere}
-.review-card strong{font-size:11px;letter-spacing:.5px}
+.review-card strong{display:block;font-size:11px;letter-spacing:.5px}
 .reviews-empty{color:var(--muted);font-size:13px}
 .review-form-wrap{max-width:760px;padding:34px;background:var(--sand)}
 .review-form-wrap h3{font:600 27px var(--serif);margin-bottom:8px}
@@ -1348,9 +1348,11 @@ html[dir="rtl"] .review-form-wrap,html[dir="rtl"] .review-card{text-align:right}
 
 
 /* KUNDENBEWERTUNGEN – LANGE TEXTE AUFKLAPPEN */
-.review-read-more{
-  display:inline-block;
-  margin:2px 0 14px;
+.review-card .review-read-more{
+  display:block;
+  width:fit-content;
+  margin:2px 0 14px auto;
+  text-align:right;
   padding:0;
   border:0;
   border-bottom:1px solid var(--gold);
