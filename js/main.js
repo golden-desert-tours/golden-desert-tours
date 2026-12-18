@@ -753,3 +753,30 @@ if ("IntersectionObserver" in window) {
     if (event.key === "ArrowRight") movePhoto(1);
   });
 })();
+
+
+// KONTAKT-LINK: Nach dem vollständigen Laden direkt zum Kontaktbereich scrollen.
+// So bleibt das Bewertungsformular oberhalb des Kontaktbereichs nicht im Bild.
+(function () {
+  function showContactTarget() {
+    if (window.location.hash !== "#contact") return;
+
+    const contact = document.getElementById("contact");
+    if (!contact) return;
+
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        const header = document.querySelector(".header");
+        const headerHeight = header ? header.getBoundingClientRect().height : 0;
+        const top = window.scrollY + contact.getBoundingClientRect().top - headerHeight;
+        window.scrollTo({ top: Math.max(0, top), behavior: "auto" });
+      });
+    });
+  }
+
+  if (document.readyState === "complete") {
+    showContactTarget();
+  } else {
+    window.addEventListener("load", showContactTarget, { once: true });
+  }
+})();
