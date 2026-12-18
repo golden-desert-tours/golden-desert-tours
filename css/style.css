@@ -1339,3 +1339,9 @@ html[dir="rtl"] .review-form-wrap,html[dir="rtl"] .review-card{text-align:right}
 .gallery-tile:nth-child(11) img{
   object-position:center 22%;
 }
+
+
+/* ERSTES ABENTEUER-BILD: BILDAUSSCHNITT DEUTLICH NACH OBEN VERSCHIEBEN */
+.tour-large .tour-photo.photo-sahara{
+  background-position: center top !important;
+}
