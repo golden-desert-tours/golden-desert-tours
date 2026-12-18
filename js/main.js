@@ -585,11 +585,11 @@ loadTours();
 
 // Kundenbewertungen: Originaltexte und Übersetzungen aus dem Backend
 const reviewTranslations = {
-  de: {nav:"Bewertungen",eyebrow:"GÄSTESTIMMEN",title:"Erlebnisse, die <em>in Erinnerung bleiben.</em>",subtitle:"Lies, was unsere Gäste über ihre Zeit in der Sahara berichten.",formTitle:"Teile deine Erfahrung",formIntro:"Deine Bewertung wird vor der Veröffentlichung geprüft.",name:"Dein Name",rating:"Deine Bewertung",comment:"Dein Kommentar",send:"Bewertung senden",empty:"Noch keine freigegebenen Bewertungen.",success:"Vielen Dank! Deine Bewertung wartet auf Freigabe.",error:"Die Bewertung konnte nicht gesendet werden. Bitte versuche es erneut."},
-  en: {nav:"Reviews",eyebrow:"GUEST REVIEWS",title:"Experiences that <em>stay with you.</em>",subtitle:"Read what our guests say about their time in the Sahara.",formTitle:"Share your experience",formIntro:"Your review will be checked before publication.",name:"Your name",rating:"Your rating",comment:"Your comment",send:"Submit review",empty:"There are no approved reviews yet.",success:"Thank you! Your review is awaiting approval.",error:"Your review could not be submitted. Please try again."},
-  fr: {nav:"Avis",eyebrow:"AVIS DES VOYAGEURS",title:"Des expériences <em>inoubliables.</em>",subtitle:"Découvrez les témoignages de nos voyageurs dans le Sahara.",formTitle:"Partagez votre expérience",formIntro:"Votre avis sera vérifié avant publication.",name:"Votre nom",rating:"Votre note",comment:"Votre commentaire",send:"Envoyer l’avis",empty:"Aucun avis approuvé pour le moment.",success:"Merci ! Votre avis attend sa validation.",error:"L’envoi de votre avis a échoué. Veuillez réessayer."},
-  es: {nav:"Opiniones",eyebrow:"OPINIONES DE VIAJEROS",title:"Experiencias que <em>permanecen.</em>",subtitle:"Lee lo que nuestros viajeros cuentan sobre su estancia en el Sáhara.",formTitle:"Comparte tu experiencia",formIntro:"Tu opinión será revisada antes de publicarse.",name:"Tu nombre",rating:"Tu valoración",comment:"Tu comentario",send:"Enviar opinión",empty:"Todavía no hay opiniones aprobadas.",success:"¡Gracias! Tu opinión está pendiente de aprobación.",error:"No se pudo enviar tu opinión. Inténtalo de nuevo."},
-  ar: {nav:"التقييمات",eyebrow:"آراء الضيوف",title:"تجارب <em>تبقى في الذاكرة.</em>",subtitle:"اقرأ ما يقوله ضيوفنا عن رحلتهم في الصحراء الكبرى.",formTitle:"شارك تجربتك",formIntro:"ستتم مراجعة تقييمك قبل نشره.",name:"اسمك",rating:"تقييمك",comment:"تعليقك",send:"إرسال التقييم",empty:"لا توجد تقييمات منشورة بعد.",success:"شكراً لك! تقييمك بانتظار الموافقة.",error:"تعذر إرسال تقييمك. يرجى المحاولة مرة أخرى."}
+  de: {nav:"Bewertungen",eyebrow:"GÄSTESTIMMEN",title:"Erlebnisse, die <em>in Erinnerung bleiben.</em>",subtitle:"Lies, was unsere Gäste über ihre Zeit in der Sahara berichten.",formTitle:"Teile deine Erfahrung",formIntro:"Deine Bewertung wird vor der Veröffentlichung geprüft.",name:"Dein Name",rating:"Deine Bewertung",comment:"Dein Kommentar",send:"Bewertung senden",empty:"Noch keine freigegebenen Bewertungen.",success:"Vielen Dank! Deine Bewertung wartet auf Freigabe.",error:"Die Bewertung konnte nicht gesendet werden. Bitte versuche es erneut.",more:"Mehr anzeigen",less:"Weniger anzeigen"},
+  en: {nav:"Reviews",eyebrow:"GUEST REVIEWS",title:"Experiences that <em>stay with you.</em>",subtitle:"Read what our guests say about their time in the Sahara.",formTitle:"Share your experience",formIntro:"Your review will be checked before publication.",name:"Your name",rating:"Your rating",comment:"Your comment",send:"Submit review",empty:"There are no approved reviews yet.",success:"Thank you! Your review is awaiting approval.",error:"Your review could not be submitted. Please try again.",more:"Read more",less:"Show less"},
+  fr: {nav:"Avis",eyebrow:"AVIS DES VOYAGEURS",title:"Des expériences <em>inoubliables.</em>",subtitle:"Découvrez les témoignages de nos voyageurs dans le Sahara.",formTitle:"Partagez votre expérience",formIntro:"Votre avis sera vérifié avant publication.",name:"Votre nom",rating:"Votre note",comment:"Votre commentaire",send:"Envoyer l’avis",empty:"Aucun avis approuvé pour le moment.",success:"Merci ! Votre avis attend sa validation.",error:"L’envoi de votre avis a échoué. Veuillez réessayer.",more:"Afficher plus",less:"Afficher moins"},
+  es: {nav:"Opiniones",eyebrow:"OPINIONES DE VIAJEROS",title:"Experiencias que <em>permanecen.</em>",subtitle:"Lee lo que nuestros viajeros cuentan sobre su estancia en el Sáhara.",formTitle:"Comparte tu experiencia",formIntro:"Tu opinión será revisada antes de publicarse.",name:"Tu nombre",rating:"Tu valoración",comment:"Tu comentario",send:"Enviar opinión",empty:"Todavía no hay opiniones aprobadas.",success:"¡Gracias! Tu opinión está pendiente de aprobación.",error:"No se pudo enviar tu opinión. Inténtalo de nuevo.",more:"Mostrar más",less:"Mostrar menos"},
+  ar: {nav:"التقييمات",eyebrow:"آراء الضيوف",title:"تجارب <em>تبقى في الذاكرة.</em>",subtitle:"اقرأ ما يقوله ضيوفنا عن رحلتهم في الصحراء الكبرى.",formTitle:"شارك تجربتك",formIntro:"ستتم مراجعة تقييمك قبل نشره.",name:"اسمك",rating:"تقييمك",comment:"تعليقك",send:"إرسال التقييم",empty:"لا توجد تقييمات منشورة بعد.",success:"شكراً لك! تقييمك بانتظار الموافقة.",error:"تعذر إرسال تقييمك. يرجى المحاولة مرة أخرى.",more:"عرض المزيد",less:"عرض أقل"}
 };
 function updateReviewLabels() {
   const lang = languageSelect?.value || "de";
@@ -620,9 +620,34 @@ async function loadReviews() {
       const stars = document.createElement("div"); stars.className = "review-stars";
       stars.textContent = "★".repeat(review.rating) + "☆".repeat(5-review.rating);
       stars.setAttribute("aria-label", `${review.rating} / 5`);
-      const comment = document.createElement("p"); comment.className = "review-text"; comment.textContent = review.comment;
+
+      const fullComment = String(review.comment || "").trim();
+      const sentences = fullComment.match(/[^.!?؟۔…]+[.!?؟۔…]+(?:["'’”»)}\]]+)?|[^.!?؟۔…]+$/gu) || [fullComment];
+      const hasMore = sentences.length > 2;
+      const comment = document.createElement("p");
+      comment.className = "review-text";
+      comment.textContent = hasMore ? sentences.slice(0, 2).join(" ").trim() : fullComment;
+
       const author = document.createElement("strong"); author.textContent = review.name;
-      card.append(stars, comment, author); list.appendChild(card);
+      card.append(stars, comment);
+
+      if (hasMore) {
+        const toggle = document.createElement("button");
+        toggle.type = "button";
+        toggle.className = "review-read-more";
+        toggle.textContent = texts.more;
+        toggle.setAttribute("aria-expanded", "false");
+        toggle.addEventListener("click", () => {
+          const expanded = toggle.getAttribute("aria-expanded") === "true";
+          comment.textContent = expanded ? sentences.slice(0, 2).join(" ").trim() : fullComment;
+          toggle.setAttribute("aria-expanded", String(!expanded));
+          toggle.textContent = expanded ? texts.more : texts.less;
+        });
+        card.appendChild(toggle);
+      }
+
+      card.appendChild(author);
+      list.appendChild(card);
     });
   } catch (error) {
     console.warn("Bewertungen konnten nicht geladen werden:", error);
