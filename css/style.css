@@ -1370,8 +1370,7 @@ html[dir="rtl"] .review-form-wrap,html[dir="rtl"] .review-card{text-align:right}
 .review-read-more:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
 
 
-/* Beim Sprung zu Kontakt zusätzlichen Scrollraum schaffen, damit die Bewertungs-Karte aus dem sichtbaren Bereich rutscht. */
-body:has(#contact:target){padding-bottom:100vh!important;}
+/* Kontaktbereich beim Sprung unter der Navigation positionieren. */
 #contact:target{scroll-margin-top:88px;}
 
 
